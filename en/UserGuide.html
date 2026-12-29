@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Silver EV User Guide</title>
+<style>
+  body { margin:0; background:#fff; color:#202124; font:1rem/1.75 system-ui,sans-serif; }
+  main { max-width:44rem; margin:auto; padding:1.5rem clamp(1rem,5vw,3rem) 3rem; }
+  h1,h2,h3 { line-height:1.45; text-wrap:balance; }
+  h1 { font-size:1.55rem; margin:0; }
+  h2 { font-size:1.2rem; border-top:1px solid #8886; padding-top:1em; margin-top:1.7em; }
+  h3 { font-size:1rem; margin-bottom:.3rem; }
+  p { margin:.6em 0; }
+  ol { padding-inline-start:1.5em; }
+  li+li { margin-top:.6em; }
+  figure { margin:1.2rem 0; }
+  figcaption { font-size:.9rem; margin-top:.45em; }
+  .sample { color:white; background:#17181a; border-radius:12px; padding:.7em; font:1rem/1.6 ui-monospace,monospace; }
+  .history { display:flex; gap:.35rem; flex-wrap:wrap; text-align:center; }
+  .history span { flex:1; background:#292b2f; padding:.3rem; border-radius:6px; }
+  .history b { display:block; color:#ccc; font-size:.85em; }
+  .history .active { outline:2px solid #d6f75c; }
+  .active b { color:#d6f75c; }
+  .pair { display:flex; justify-content:space-around; padding:.25rem; border-radius:5px; }
+  .chosen { color:#141414; background:#4dadf7; font-weight:bold; }
+  @media (prefers-color-scheme:dark) { body { background:#101011; color:#ededee; } }
+  html { scroll-padding-top:1rem; }
+  nav { display:grid; gap:.5em; margin:1em 0; }
+  nav a { padding:.45em .75em; background:#8882; border-radius:8px; }
+  a,summary { color:#145ca8; text-underline-offset:.2em; }
+  @media (prefers-color-scheme:dark) { a,summary { color:#87c5ff; } }
+  #calibration, #advanced { margin-top:2em; }
+  h4 { margin:1.8em 0 .5em; line-height:1.5; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; line-height:1.5; font-variant-numeric:tabular-nums; margin:1em 0; }
+  th,td { text-align:start; padding:.5em .35em; border:1px solid #8886; overflow-wrap:anywhere; }
+  th { background:#8882; }
+  aside,details { margin:1em 0; padding:.8em 1em; background:#8882; border-radius:8px; }
+  aside { border-inline-start:4px solid #d6ad30; }
+  mark { background:#ffda35; color:#151515; padding:.1em .3em; border-radius:4px; }
+  .scale { display:flex; border:1px solid #888; border-radius:6px; overflow:hidden; }
+  .scale span { flex:1; text-align:center; font:bold clamp(.62rem,3vw,.9rem)/3 system-ui; }
+  .swatch { display:inline-block; width:.85em; height:.85em; border-radius:50%; margin-right:.3em; border:1px solid #8886; }
+  #advanced ~ table tbody th { font-weight:500; }
+  #advanced ~ table td { vertical-align:middle; }
+  #advanced ~ ol ul { padding-inline-start:1.15em; margin-top:.6em; }
+  #basics, #features, #reference { margin-top:2em; }
+  .contents a { display:grid; gap:.2em; padding:.8em 1em; text-decoration:none; }
+  .contents small { color:#45474d; font-size:.9rem; line-height:1.5; }
+  @media (prefers-color-scheme:dark) { .contents small { color:#c7cbd1; } }
+  .back { margin:2em 0; }
+  .formula { text-align:center; font-size:1.15rem; padding:.7em; background:#8882; border-radius:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  code { overflow-wrap:anywhere; font-size:.9em; }
+  .log { padding:.7em; }
+  .log table { margin-bottom:0; }
+  .fields, .criteria { table-layout:fixed; }
+  .fields th:first-child, .criteria th:first-child { width:2.1em; }
+  .fields td:first-of-type, .criteria td:first-of-type { width:35%; }
+  @media (max-width: 36rem) {
+    .fields, .fields tbody { display:block; }
+    .fields thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .fields tbody tr { display:grid; grid-template-columns:2.3em minmax(0,1fr); padding:.65em 0; border-top:1px solid #8886; }
+    .fields tbody th, .fields tbody td { border:none; padding:.1em; }
+    .fields tbody th { background:transparent; grid-row:1/4; }
+    .fields tbody td { grid-column:2; }
+    .fields tbody td:first-of-type { width:auto; font-weight:600; }
+    .fields tbody td:last-child::before { content:"Example · "; }
+    .fields tbody td:last-child { font-variant-numeric:tabular-nums; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1 id="contents">Silver EV User Guide</h1>
+<h2>Contents</h2>
+<nav class="contents" aria-label="Contents">
+<a href="#basics"><b>Basics</b><small>Setup, metering and exposure calculation</small></a>
+<a href="#calibration"><b>Calibration</b><small>Field of view and EV calibration</small></a>
+<a href="#advanced"><b>Advanced</b><small>Zone placement, film speed and development tests</small></a>
+<a href="#features"><b>Useful Features</b><small>Shooting log, filters, macro, custom films and timer</small></a>
+<a href="#reference"><b>Reference</b><small>33 metering fields and calibration criteria</small></a>
+</nav>
+<h1 id="basics">Silver EV User Guide – Basics</h1>
+<nav aria-label="Basics contents">
+<a href="#basic-1">1. Review the first-launch notice</a>
+<a href="#basic-2">2. Adjust Display Options</a>
+<a href="#basic-3">3. Set up your film and lens</a>
+<a href="#basic-4">4. Take a reading</a>
+<a href="#basic-5">5. Choose a reading</a>
+<a href="#basic-6">6. Open the Exposure Calculator</a>
+<a href="#basic-7">7. Choose an aperture and shutter speed</a>
+<a href="#basic-8">8. Return to the main screen</a>
+</nav>
+<nav><a href="#contents">All sections</a></nav>
+<p>Silver EV helps you shoot with film. It is designed especially for determining exposure in black-and-white photography using the Zone System.</p>
+<p>Use the spot meter to compare the brightness of different parts of a scene. The Zone System exposure calculator helps you choose an exposure that produces the tones you envision.</p>
+<p>Silver EV also offers reciprocity failure correction, filter compensation, exposure compensation for macro photography, and shooting logs.</p>
+<p>Start by metering one area of your subject, then use that reading to choose an aperture and shutter speed.</p>
+
+<h2 id="basic-1">1. Review the first-launch notice</h2>
+<p>Read “Before You Begin” and tap <strong>Acknowledged</strong>. If you open “Disclaimer and Precautions for Use,” tap Close to return to the notice.</p>
+<p>Allow camera access when prompted. If you previously denied access, tap Open Settings on the main screen to enable it.</p>
+
+<h2 id="basic-2">2. Adjust Display Options</h2>
+<p>Tap the gear in the upper-right corner of the main screen to open Settings. Scroll down to Display Options.</p>
+<ul>
+<li><strong>Language / 言語</strong><br>Silver EV supports English and Japanese. If the app opens in a different language than you prefer, select English or 日本語.</li>
+<li><strong>Left-Handed Layout</strong><br>Turn this on to move the Meter button and the latest reading (#1) to the left for easier left-handed use.</li>
+<li><strong>Monochrome Camera Preview</strong><br>Turn this off to see the camera preview in color.</li>
+</ul>
+
+<h2 id="basic-3">3. Set up your film and lens</h2>
+<p>Scroll back to the top of Settings. This example uses ILFORD HP5+ film and a 150 mm f/5.6 lens.</p>
+<h3>Choose a film preset</h3>
+<ol>
+<li>Tap Film name. On the Film reciprocity screen, tap Film name again.</li>
+<li>Choose the film loaded in your camera from the list. For this example, select ILFORD HP5+.</li>
+<li>If the Change Exposure Index prompt appears, tap Change. The app uses the film’s nominal ISO automatically. Changing the exposure index clears your metering history.</li>
+<li>Use the back button at the top left to return to Settings.</li>
+</ol>
+<h3>Enter your camera lens details</h3>
+<p>Under Lens Information, Macro Photography, enter the numbers marked on your lens.</p>
+<p><strong>a: Lens focal length</strong> (10–600 mm)<br>For a 150 mm lens, enter 150.</p>
+<p><strong>b: Maximum aperture</strong> (1.0–13.0)<br>This is the f-number at the widest opening of your lens. For an f/5.6 lens, enter 5.6. You’ll choose your shooting aperture later.</p>
+<p>For ordinary photography, leave c equal to a. Changing the focal length sets c to the same value.</p>
+<p>If the keyboard is visible, tap Done to dismiss it. Then tap Done at the top right of Settings.</p>
+
+<h2 id="basic-4">4. Take a reading</h2>
+<ol>
+<li>Point the rear camera at the subject. Place the area you want to measure inside the metering circle at the center of the preview.</li>
+<li>Hold the iPhone steady until the LIVE EV reading at the top settles. EV stands for exposure value.</li>
+<li>Tap <strong>Meter</strong> at the bottom of the screen to add the current EV to Metering History.</li>
+</ol>
+<p>To compare different parts of the scene, move the circle over another area and tap Meter again.</p>
+
+<h2 id="basic-5">5. Choose a reading</h2>
+<p>Metering History shows the last five readings. The newest reading, <strong>#1</strong>, is selected automatically. If that’s the one you want, continue to the next step.</p>
+<p>To use an earlier reading, tap its EV value. A lime-green outline marks the selection.</p>
+<figure>
+<div class="sample history"><span><b>#3</b>12.00</span><span class="active"><b>#2</b>14.00</span><span><b>#1</b>13.00</span></div>
+<figcaption>Example showing part of the history. The previous reading, #2 at EV 14.00, is selected.</figcaption>
+</figure>
+
+<h2 id="basic-6">6. Open the Exposure Calculator</h2>
+<p>Tap <strong>Exposure Calculator</strong> at the bottom of the screen. The app lists aperture and shutter speed combinations for the selected reading.</p>
+<p>If the button is dimmed, check that you have selected a reading between EV 0 and EV 20, inclusive.</p>
+
+<h2 id="basic-7">7. Choose an aperture and shutter speed</h2>
+<p>The aperture is on the left and the shutter speed is on the right. Scroll through the list and tap the row you want to use.</p>
+<figure>
+<div class="sample">
+<div class="pair"><span>f/8.0</span><span>1/250</span></div>
+<div class="pair chosen"><span>f/11</span><span>1/125</span></div>
+<div class="pair"><span>f/16</span><span>1/60</span></div>
+</div>
+<figcaption>Selected examples at EV 14 with no exposure compensation. The blue row shows f/11 at 1/125 second.</figcaption>
+</figure>
+<p>If you have an aperture in mind, read the shutter speed on the same row. If you prefer to start with a shutter speed, read the matching aperture on the left.</p>
+<p>If the row you want is already blue, leave it selected. Tapping it again clears the selection.</p>
+<p>For long exposures, a time in parentheses indicates the exposure time corrected for film reciprocity failure.</p>
+<p><strong>Set the chosen aperture and shutter speed manually on your film camera.</strong></p>
+
+<p>For exposures of at least one second, use the <a href="#countdown">countdown timer with audible alerts</a>.</p>
+
+<h2 id="basic-8">8. Return to the main screen</h2>
+<p>Tap <strong>Back to Silver EV</strong> at the top left. To take another reading, aim the circle at the next area and tap Meter.</p>
+<p>Metering characteristics vary between iPhones. We recommend calibrating before use and taking test shots before important work.</p>
+<nav class="back"><a href="#basics">Basics contents</a><a href="#contents">All sections</a></nav>
+<h1 id="calibration">Silver EV User Guide – Calibration</h1>
+<nav aria-label="Calibration contents">
+<a href="#about">1. About calibration</a>
+<a href="#settings">2. Settings</a>
+<a href="#tools">3. Equipment</a>
+<a href="#angles">4. Adjusting the field of view</a>
+<a href="#metering">5. Calibrating EV readings</a>
+<a href="#correction">5.3 How EV correction works</a>
+</nav>
+<h2 id="about">1. About calibration</h2>
+<p>Metering varies between iPhone models and individual devices. Calibration brings your readings closer to those of a reference meter. Silver EV uses up to ten points to correct for differences across the brightness range. We recommend calibrating before use.</p>
+<aside><strong>If you cannot calibrate</strong><p>In Settings → Calibration → Active Configuration, you can select SE2 for iPhone SE (2nd generation). The current SE2 preset contains placeholder values that leave readings unchanged.</p></aside>
+<h2 id="settings">2. Calibration settings</h2>
+<p>Open Settings → Calibration. Choose CAL Mode to edit settings.</p>
+<table>
+<tr><th>Setting</th><th>Function</th></tr>
+<tr><th>Active Configuration</th><td>Choose CAL Mode, SE2 or a saved preset.</td></tr>
+<tr><th>Use Multipoint Calibration</th><td>Turn EV correction on or off.</td></tr>
+<tr><th>Edit Calibration</th><td>Create or edit calibration points.</td></tr>
+<tr><th>High Brightness Mode</th><td>Turn this mode on or off.</td></tr>
+<tr><th>Horizontal Field of View</th><td>Adjust the width of the viewfinder.</td></tr>
+<tr><th>Metering Circle Field of View</th><td>Adjust the spot size.</td></tr>
+<tr><th>Save as Preset</th><td>Save the current settings under a name.</td></tr>
+</table>
+<h2 id="tools">3. Equipment</h2>
+<ol type="a">
+<li>A sheet of paper with a 50–100 cm line marked at 1 cm intervals.</li>
+<li>A reference meter, preferably a spot meter that displays EV. If using a camera with spot metering, have an ISO 100 equivalent exposure chart handy to convert aperture and shutter speed to EV.</li>
+<li>Matte neutral targets such as white or black art paper and a gray card.</li>
+<li>Two lights, for example 500 W reflector lamps for color photography, with holders and stands.</li>
+</ol>
+<h2 id="angles">4. Adjusting the field of view</h2>
+<p>The defaults approximate a Pentax Spotmeter V on an iPhone SE (2nd generation). At 2 m, the view covers about 58 cm horizontally and the circle spans about 4 cm. Coverage may vary by model. If the defaults work for you, <a href="#metering">skip to section 5</a>.</p>
+<ol><li>Attach the scale horizontally to a wall.</li>
+<li>From 2 m away, look through the spot meter. Record the width of the view and the circle diameter in centimeters.</li>
+<li>Choose Calibration → Active Configuration → CAL Mode.</li>
+<li>Place the iPhone at the same distance. Adjust both angles, checking the preview until the width and circle match your measurements.</li></ol>
+<table>
+<tr><th>Angle</th><th>Default</th><th>Range</th><th>Step</th></tr>
+<tr><th>Horizontal</th><td>16.3°</td><td>10.0–20.0°</td><td>0.1°</td></tr>
+<tr><th>Circle</th><td>1.0°</td><td>1.0–3.0°</td><td>0.1°</td></tr>
+</table>
+<h2 id="metering">5. Calibrating EV readings</h2>
+<h3 id="steps">5.1 Overview</h3>
+<p>Tap a step to jump to its instructions.</p>
+<ol>
+<li><a href="#step1">Enable the metering log</a></li>
+<li><a href="#step2">Set the reference meter</a></li>
+<li><a href="#step3">Clear the metering log if needed</a></li>
+<li><a href="#step4">Set up the lights</a></li>
+<li><a href="#step5">Meter and record the reference EV</a></li>
+<li><a href="#step6">Repeat at different brightness levels</a></li>
+<li><a href="#step7">Reset existing points</a></li>
+<li><a href="#step8">Generate and save calibration points</a></li>
+<li><a href="#step9">Test and fine-tune in the field</a></li>
+<li><a href="#step10">Save a preset</a></li>
+<li><a href="#step11">Finish calibration</a></li>
+</ol>
+<h3>5.2 From metering to saving</h3>
+<h4 id="step1">5.2.1 Enable the metering log</h4>
+<p>In Settings → Metering Log for Calibration, enable Record Metering Log. Check that the reference meter is set to ISO 100 and tap OK. The main screen shows <mark>Calibrating…</mark> and the following settings change.</p>
+<table><tr><th>Film</th><td>None</td></tr><tr><th>Exposure Index</th><td>100</td></tr><tr><th>Reading history</th><td>Cleared</td></tr></table>
+<h4 id="step2">5.2.2 Set the reference meter</h4>
+<p>Keep the reference meter at <strong>ISO 100</strong> throughout calibration.</p>
+<h4 id="step3">5.2.3 Clear the metering log if needed</h4>
+<p>Clearing the visible history leaves the saved log intact. To use only new readings, first use Share Metering CSV to keep a copy if needed. Then tap Clear Metering Log and confirm.</p>
+<h4 id="step4">5.2.4 Set up the lights</h4>
+<p>Light the target evenly. Adjust the lights or paper to approach one of these values.</p>
+<p class="sample">EV 1, 3, 5, 7, 9, 11, 13, 15, 17, 19</p>
+<p>Exact targets are optional. Cover the range you photograph regularly and keep the lighting steady during each set.</p>
+<h4 id="step5">5.2.5 Meter and record the reference EV</h4>
+<ol><li>Measure the paper with the reference meter. Aim the app’s circle at the same area. Keep your shadow and the phone’s shadow off the target.</li>
+<li>Wait for LIVE EV to settle and tap Meter.</li>
+<li>Enter the reference meter EV to one decimal place and tap Save.</li>
+<li>Record at least five readings at this brightness to account for variation. Reuse the first reference EV only if the light stays constant.</li></ol>
+<h4 id="step6">5.2.6 Repeat at different brightness levels</h4>
+<p>Repeat steps 5.2.4 and 5.2.5 at other levels. Aim for ten levels in total with at least five readings each, or at least 50 records.</p>
+<h4 id="step7">5.2.7 Reset existing points</h4>
+<p>Select CAL Mode. To keep the previous calibration, <a href="#step10">save a preset</a> before clearing it.</p>
+<p>Open Calibration → Edit Calibration. To clear old points, tap Delete All Uncorrected and Light Meter EV Values and confirm with OK. The metering log stays intact. Multipoint calibration turns off until you save new points.</p>
+<h4 id="step8">5.2.8 Generate and save calibration points</h4>
+<p>In EV Calibration, tap <strong>Generate Points from Log</strong>. You will see a message like this.</p>
+<aside>Generated 10 points. Review them and tap Save.</aside>
+<p>The generated values replace the current fields. Review the values and tap <strong>Save</strong> at the top right to apply them.</p>
+<details><summary>How points are generated</summary><ol>
+<li>Group uncorrected EVs in 0.1 EV increments.</li>
+<li>Find the median reference EV for each group.</li>
+<li>Exclude strong outliers in groups of four or more.</li>
+<li>Select up to ten points across the range.</li>
+<li>Adjust the values to preserve brightness order.</li>
+</ol></details>
+<h4 id="step9">5.2.9 Test and fine-tune in the field</h4>
+<p>Compare corrected readings with your reference meter on the same target. See <a href="#correction">section 5.3</a> and revise the relevant values in Edit Calibration.</p>
+<p>To measure uncorrected EV again, turn off Use Multipoint Calibration and set Exposure Index to 100. Enter the app’s uncorrected EV on the left and the reference EV on the right. For readings of 6.0 and 6.4, enter <strong>6.4</strong> on the right.</p>
+<ul><li>Use 2–10 points with distinct uncorrected EVs.</li>
+<li>As uncorrected EV increases, reference EV must stay the same or increase.</li>
+<li>Clear both fields to remove a point or leave a row unused.</li>
+<li>Enter points in any order. Saving sorts them by uncorrected EV.</li></ul>
+<p>Save becomes available when all entries are valid. Tap Save and check that Use Multipoint Calibration is on.</p>
+<h4 id="step10">5.2.10 Save a preset</h4>
+<p>In Calibration, tap Save as Preset, enter a name and tap Save. This stores the calibration switch, points, high brightness setting and both angles. You can save two presets in addition to SE2.</p>
+<p>Select a preset under Active Configuration. Return to CAL Mode to edit points.</p>
+<h4 id="step11">5.2.11 Finish calibration</h4>
+<ol><li>In Settings, turn off Record Metering Log.</li><li>Tap Done and check that Calibrating… disappears.</li><li>Set your shooting film and exposure index in Settings.</li></ol>
+<aside><strong>Before shooting</strong><p>Turning off logging does not restore your previous film or exposure index.</p></aside>
+<h3 id="correction">5.3 How EV correction works</h3>
+<p>Silver EV draws a straight line between adjacent points to calculate the corrected EV by linear interpolation. Consider these two points.</p>
+<table>
+<tr><th>Uncorrected EV</th><th>Reference EV</th></tr>
+<tr><td>6.0</td><td>6.4</td></tr>
+<tr><td>10.0</td><td>10.0</td></tr>
+</table><p>The resulting corrections are shown below.</p><table>
+<tr><th>Uncorrected EV</th><th>Corrected EV</th><th>Change</th></tr>
+<tr><td>6.0</td><td>6.4</td><td>+0.4</td></tr>
+<tr><td>7.0</td><td>7.3</td><td>+0.3</td></tr>
+<tr><td>8.0</td><td>8.2</td><td>+0.2</td></tr>
+<tr><td>9.0</td><td>9.1</td><td>+0.1</td></tr>
+<tr><td>10.0</td><td>10.0</td><td>0.0</td></tr>
+</table>
+<table>
+<tr><th>Range</th><th>Correction</th></tr>
+<tr><th>Below the lowest EV</th><td>Use the lowest point’s offset</td></tr>
+<tr><th>Within range</th><td>Interpolate between adjacent points</td></tr>
+<tr><th>Above the highest EV</th><td>Use the highest point’s offset</td></tr>
+</table>
+<p>In this example, values below 6.0 EV receive +0.4 EV and values above 10.0 EV receive no adjustment. If you use the full exposure calculator range (EV 0–20), include points near both ends.</p>
+<nav class="back"><a href="#calibration">Calibration contents</a><a href="#contents">All sections</a></nav>
+<h1 id="advanced">Silver EV User Guide – Advanced</h1>
+<nav aria-label="Advanced contents">
+<a href="#visualization">1. Visualization</a>
+<a href="#zones">2. Zones</a>
+<a href="#workflow">3. Visualizing with Silver EV</a>
+<a href="#range">3.1 Metering and history colors</a>
+<a href="#placement">3.2 Exposure and zone placement</a>
+<a href="#ei">4. Measuring film exposure index</a>
+<a href="#development">5. Determining development times</a>
+</nav>
+<h2 id="visualization">1. Visualization</h2>
+<p>Ansel Adams used the term visualization for forming a vivid mental image of the final print from your first impression of a scene.</p>
+<p>With experience, you build a sense of tone that helps you decide how to render light and shadow in the print as you look at the subject. Then use a spot meter to measure each area and refine your exposure to suit that vision.</p>
+<h2 id="zones">2. Zones</h2>
+<p>The Zone System divides subject brightness into eleven zones, from Zone 0 to Zone X, spaced one stop (1 EV) apart. Zone 0 represents the deepest black, Zone X paper white, and Zone V middle gray.</p>
+<p>Zone II is black with barely visible texture. Zone VIII is white with just a trace of texture. Here they mark the ends of the texture range.</p>
+<figure><div class="scale" aria-hidden="true"><span style="background:hsl(0 0% 0%);color:white">0</span><span style="background:hsl(0 0% 10%);color:white">I</span><span style="background:hsl(0 0% 20%);color:white">II</span><span style="background:hsl(0 0% 30%);color:white">III</span><span style="background:hsl(0 0% 40%);color:white">IV</span><span style="background:hsl(0 0% 50%);color:black">V</span><span style="background:hsl(0 0% 60%);color:black">VI</span><span style="background:hsl(0 0% 70%);color:black">VII</span><span style="background:hsl(0 0% 80%);color:black">VIII</span><span style="background:hsl(0 0% 90%);color:black">IX</span><span style="background:hsl(0 0% 100%);color:black">X</span></div><figcaption>Schematic zone scale. Adjacent zones differ by 1 EV.</figcaption></figure>
+<p>The exposure calculator displays nine zones, I through IX.</p>
+<h2 id="workflow">3. Visualizing with Silver EV</h2>
+<p>Like the rotating dial on a PENTAX spot meter, Silver EV lets you choose how tones will appear. Meter the scene first, then check where each area falls on the zone scale in the calculator.</p>
+<h3 id="range">3.1 Metering</h3>
+<ol><li>Tap the history reset button (↺).</li>
+<li>Aim the circle, wait for LIVE EV to settle and tap Meter. Include both extremes of texture.
+<ul><li>The darkest area where you want texture (Zone II)</li><li>The brightest area where you want texture (Zone VIII)</li><li>An area you want to print as 18% gray (Zone V)</li><li>Other areas where you have a specific tone in mind (Zones III–VII)</li></ul></li>
+<li>With two or more readings, a colored line below the history shows the difference between the highest and lowest EVs in the entire history.</li></ol>
+<p>History holds five readings to two decimal places. The newest is selected automatically. A sixth replaces the oldest. Check that both extremes are still present.</p>
+<p>For example, shadows at EV 7.00 and highlights at EV 13.00 give a <strong>6.00 EV</strong> spread. The green line suggests N development.</p>
+<table>
+<thead><tr><th scope="col">EV spread</th><th scope="col">Color</th><th scope="col">Development guide</th></tr></thead>
+<tbody>
+<tr><th scope="row">≥ 7.51</th><td><i class="swatch" style="background:#ff453a"></i>Red</td><td>Consider more contraction than N−1</td></tr>
+<tr><th scope="row">6.51–7.50</th><td><i class="swatch" style="background:#ffcc00"></i>Yellow</td><td>N−1</td></tr>
+<tr><th scope="row">5.51–6.50</th><td><i class="swatch" style="background:#34c759"></i>Green</td><td>N</td></tr>
+<tr><th scope="row">4.51–5.50</th><td><i class="swatch" style="background:#32ade6"></i>Light blue</td><td>N+1</td></tr>
+<tr><th scope="row">≤ 4.50</th><td><i class="swatch" style="background:#007aff"></i>Blue</td><td>Consider more expansion than N+1</td></tr>
+</tbody></table>
+<p>The color indicates brightness range. Choose development for your film, developer and paper. See <a href="#development">section 5</a> for a timing test.</p>
+<ul><li><strong>N (normal)</strong> gives the intended negative density for Zone VIII highlights.</li>
+<li><strong>N−1 (contraction)</strong> shortens development to accommodate a wider brightness range. Aim for Zone IX to reach the density of Zone VIII under normal development.</li>
+<li><strong>N+1 (expansion)</strong> extends development to increase contrast in a low-contrast scene. Aim for Zone VII to reach the normal Zone VIII density.</li></ul>
+<h3 id="placement">3.2 Exposure and zone placement</h3>
+<h4>(a) Normal contrast, using Zone V</h4>
+<ol><li>Select the reading for the area you want in Zone V.</li>
+<li>Tap Exposure Calculator. The selected reading must be within EV 0–20.</li>
+<li>ZONE V EV starts at the nearest third of a stop to the reading. Zones I–IX are calculated from it. Selected EV shows the original reading. Min and Max appear with two or more readings.</li>
+<li>Check that Min is near Zone II and Max near Zone VIII. See (b) for a wider range or (c) for a narrower one.</li>
+<li>Tap the aperture and shutter speed combination that fits your intent. Values generally advance in thirds of a stop. Full stops appear in bold light blue. The selected row has dark text on blue. For long exposures, use the time in parentheses when present. It compensates for film reciprocity failure.</li>
+<li>Set the aperture and shutter speed on your camera and expose the film.</li>
+<li>Enter the film number and development notes in the memo field (up to 32 characters).</li>
+<li>Tap Back to Silver EV at the top left. If you enabled Record Shooting Log in Settings beforehand, returning saves the exposure details and memo to the shooting log.</li></ol>
+<h4>(b) High contrast, using Zone II</h4>
+<ol><li>Select the shadow reading you want to place in Zone II.</li><li>Tap Exposure Calculator.</li>
+<li>The shadow reading initially sets Zone V. Check Selected EV, Min and Max.</li>
+<li>Tap the right triangle (▶) beside ZONE V EV until Zone II is as close as possible to Selected EV. Each tap raises Zone V by one third of a stop. <strong>Tap right nine times</strong> to place the reading in Zone II. The left triangle (◀) lowers Zone V by one third. Zone V cannot exceed EV 20.</li></ol>
+<aside><strong>Zone placement and exposure compensation</strong>
+<p>The triangles change both the zone scale and the exposure combinations. With Selected EV at 10.00, nine taps to the right put Zone V at 13.0 and Zone II at 10.0.</p>
+<p>Exp. Comp. changes the exposure combinations while leaving zone EVs unchanged. Use this control for the tests in sections 4 and 5.</p></aside>
+<ol start="5"><li>Check for Min near Zone II and Max near Zone IX. If a highlight intended for Zone VIII falls in IX, consider N−1.</li>
+<li>Follow steps 5–8 in (a). Include N−1 in the memo.</li></ol>
+<h4>(c) Low contrast, using Zone II</h4>
+<ol><li>Follow steps 1–4 in (b).</li><li>Check for Min near Zone II and Max near Zone VII. If a highlight intended for VIII falls in VII, consider N+1.</li><li>Follow steps 5–8 in (a). Include N+1 in the memo.</li></ol>
+<h2 id="ei">4. Measuring film exposure index</h2>
+<h3>Before testing</h3>
+<ul><li>Select your film and match Exposure Index to its rated ISO.</li><li>Set Active Filter to None.</li><li>Set shutter-to-film distance (c) equal to lens focal length (a).</li><li>Turn off Record Metering Log.</li><li>Use a <a href="#calibration">calibrated configuration</a>.</li></ul>
+<h3>Exposures and density readings</h3>
+<ol><li>Check the film and exposure index. This example starts with ISO 200 film at EI 200.</li>
+<li>Use the calibration lights to illuminate a gray card evenly.</li>
+<li>Meter the center and four corners. Verify that the five readings differ by at most 0.1 EV from lowest to highest.</li>
+<li>Meter the center once more.</li><li>Select the latest reading and tap Exposure Calculator.</li>
+<li>Set Exp. Comp. to −5.0, choose a combination and expose one frame. Repeat at −4.7, −4.3, −4.0, −3.7, −3.3 and −3.0 for seven frames in all.</li></ol>
+<h4>Choosing aperture and shutter speed</h4>
+<p>Keep shutter speed fixed and open the aperture by one third of a stop at each step. Adjust the lighting and meter again if you cannot meet all three conditions.</p>
+<ul><li>Use a full-stop shutter speed shown in bold.</li><li>Avoid speeds with a reciprocity correction in parentheses.</li><li>Stay at least one stop down from maximum aperture throughout. For an f/5.6 lens, use f/8 or smaller apertures.</li></ul>
+<p>Example for ISO 200 film at ZONE V EV 10.0.</p>
+<table>
+<thead><tr><th scope="col">Exp. Comp.</th><th scope="col">Aperture</th><th scope="col">Shutter (s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">−5.0</th><td>f/16</td><td>1/125</td></tr>
+<tr><th scope="row">−4.7</th><td>f/14</td><td>1/125</td></tr>
+<tr><th scope="row">−4.3</th><td>f/13</td><td>1/125</td></tr>
+<tr><th scope="row">−4.0</th><td>f/11</td><td>1/125</td></tr>
+<tr><th scope="row">−3.7</th><td>f/10</td><td>1/125</td></tr>
+<tr><th scope="row">−3.3</th><td>f/9.0</td><td>1/125</td></tr>
+<tr><th scope="row">−3.0</th><td>f/8.0</td><td>1/125</td></tr>
+</tbody></table>
+<ol start="7"><li>Develop for the standard time in the film instructions.</li><li>Use a transmission densitometer to measure the developed negatives.</li>
+<li>Record the density of an unexposed area and all seven frames.</li>
+<li>Find the frame 0.10 above the unexposed density. Here 0.10 + 0.10 = 0.20, corresponding to −3.7 and <strong>EI 160</strong>.</li>
+<li>Open Exposure Index in Settings and select the measured value. Choose 160 in this example.</li></ol>
+<h4>Example exposure indices</h4>
+<p>If the target density occurs at −4.0, use the rated ISO. At −5.0 use twice the rating, and at −3.0 use half. For intermediate values, see the third-stop choices under Exposure Index.</p>
+<table>
+<thead><tr><th scope="col">Exp. Comp.</th><th scope="col">EI</th><th scope="col">Density</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unexposed</th><td>—</td><td>0.10</td></tr>
+<tr><th scope="row">−5.0</th><td>EI 400</td><td>0.12</td></tr>
+<tr><th scope="row">−4.7</th><td>EI 320</td><td>0.14</td></tr>
+<tr><th scope="row">−4.3</th><td>EI 250</td><td>0.16</td></tr>
+<tr><th scope="row">−4.0</th><td>EI 200</td><td>0.18</td></tr>
+<tr><th scope="row"><strong>−3.7</strong></th><td><strong>EI 160</strong></td><td><strong>0.20</strong></td></tr>
+<tr><th scope="row">−3.3</th><td>EI 125</td><td>0.22</td></tr>
+<tr><th scope="row">−3.0</th><td>EI 100</td><td>0.24</td></tr>
+</tbody></table>
+<h2 id="development">5. Determining N, N−1 and N+1 development times</h2>
+<p>Use Silver EV’s exposure compensation to make test exposures for determining film development times.</p>
+<p>Developing the film, contact printing and evaluating development times are darkroom tasks.</p>
+<ol><li>Select the film and set the EI from <a href="#ei">section 4</a>.</li>
+<li>Light the gray card evenly. Check the center and corners for a total spread of no more than 0.1 EV.</li>
+<li>Meter the center again.</li><li>Select that reading and tap Exposure Calculator.</li>
+<li>For 4×5 sheet film, choose a combination at +2.0 and expose four sheets. Repeat at +3.0 and +4.0 for twelve sheets. For roll film, expose one entire roll per setting, three rolls in all.</li>
+<li>Load one sheet each from +2.0, +3.0 and +4.0 in the same tank. Process four batches using the times below.</li></ol>
+<table>
+<thead><tr><th scope="col">% of standard time</th><th scope="col">10 min standard</th></tr></thead>
+<tbody>
+<tr><th scope="row">60%</th><td>6 min</td></tr>
+<tr><th scope="row">80%</th><td>8 min</td></tr>
+<tr><th scope="row">100%</th><td>10 min</td></tr>
+<tr><th scope="row">120%</th><td>12 min</td></tr>
+</tbody></table>
+<aside><strong>Roll film</strong><p>In a changing bag, divide each roll into quarters. Store in lightproof bags labeled by compensation. Load one strip per setting onto separate reels and process all three together. Repeat for all four times.</p></aside>
+<ol start="7"><li>Determine contact printing time with variable-contrast paper and a grade 2 filter. Print through developed, unexposed film in steps of, for example, three seconds. Find the maximum black where more exposure no longer darkens the print, then the step just distinguishable from it. Here the latter time is called CPT. For three-second steps, multiply the number of exposures by three seconds.</li>
+<li>Contact print the four +3.0 negatives at CPT. Mask the lower half of the paper with black paper to provide a paper-white reference. The longest film development time that still produces a tone distinguishable from paper white gives N. Repeat with +4.0 and +2.0 to find the other times.</li></ol>
+<table>
+<thead><tr><th scope="col">Exp. Comp.</th><th scope="col">Zone</th><th scope="col">Time to determine</th></tr></thead>
+<tbody>
+<tr><th scope="row">+3.0</th><td>VIII</td><td>N</td></tr>
+<tr><th scope="row">+4.0</th><td>IX</td><td>N−1</td></tr>
+<tr><th scope="row">+2.0</th><td>VII</td><td>N+1</td></tr>
+</tbody></table>
+<nav class="back"><a href="#advanced">Advanced contents</a><a href="#contents">All sections</a></nav>
+<h1 id="features">Silver EV User Guide – Useful Features</h1>
+<nav aria-label="Useful Features contents">
+<a href="#shooting">1. Shooting log</a>
+<a href="#filters">2. Filter compensation for black-and-white photography</a>
+<a href="#macro">3. Exposure compensation for macro photography</a>
+<a href="#custom-film">4. Adding a film that is not listed</a>
+<a href="#countdown">5. Countdown timer for long exposures</a>
+</nav>
+<h2 id="shooting">1. Shooting log</h2>
+<p>The shooting log stores 22 fields in CSV format, including the time of recording, location, film, readings and exposure settings.</p>
+<h3>When a shot is logged</h3>
+<p>Enable Record Shooting Log in Settings. Each time you tap <strong>Back to Silver EV</strong> in the exposure calculator, the app adds one record. Tapping Meter alone does not create a shooting log entry.</p>
+<h3>Fields in the shooting log</h3>
+<p>Each record adds one row to <code>spot-shooting-log.csv</code> in UTF-8. Fields are listed in CSV column order.</p>
+<details class="log"><summary>All 22 shooting log fields and examples</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV field</th><th scope="col">Description</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><code>recorded_at_local</code></td><td>Date and time logged (local)</td><td>2026/12/29 14:30:15 JST</td></tr>
+<tr><th scope="row">2</th><td><code>latitude</code></td><td>Latitude</td><td>35.681236</td></tr>
+<tr><th scope="row">3</th><td><code>longitude</code></td><td>Longitude</td><td>139.767125</td></tr>
+<tr><th scope="row">4</th><td><code>notes</code></td><td>Memo (up to 32 characters)</td><td>No.12 N-1dev</td></tr>
+<tr><th scope="row">5</th><td><code>film_name</code></td><td>Film name</td><td>ILFORD HP5+</td></tr>
+<tr><th scope="row">6</th><td><code>effective_iso</code></td><td>Exposure index (EI)</td><td>320.0</td></tr>
+<tr><th scope="row">7</th><td><code>original_ev</code></td><td>EV selected from history</td><td>10.00</td></tr>
+<tr><th scope="row">8</th><td><code>ev</code></td><td>Zone V EV set in the calculator</td><td>13.0</td></tr>
+<tr><th scope="row">9</th><td><code>exposure_compensation_ev</code></td><td>Final exposure compensation (EV)</td><td>0.0</td></tr>
+<tr><th scope="row">10</th><td><code>lens</code></td><td>Taking lens focal length (mm)</td><td>150</td></tr>
+<tr><th scope="row">11</th><td><code>bellows</code></td><td>Shutter-to-film distance (mm)</td><td>150</td></tr>
+<tr><th scope="row">12</th><td><code>f_number</code></td><td>Selected f-number</td><td>11</td></tr>
+<tr><th scope="row">13</th><td><code>shutter_speed</code></td><td>Selected shutter speed</td><td>1/60</td></tr>
+<tr><th scope="row">14</th><td><code>corrected_shutter_seconds</code></td><td>Reciprocity-corrected time (s)</td><td>(blank)</td></tr>
+<tr><th scope="row">15</th><td><code>filter</code></td><td>Filter name</td><td>None</td></tr>
+<tr><th scope="row">16</th><td><code>ev_#1</code></td><td>Reading #1 (newest)</td><td>10.00</td></tr>
+<tr><th scope="row">17</th><td><code>ev_#2</code></td><td>Reading #2</td><td>13.52</td></tr>
+<tr><th scope="row">18</th><td><code>ev_#3</code></td><td>Reading #3</td><td>15.30</td></tr>
+<tr><th scope="row">19</th><td><code>ev_#4</code></td><td>Reading #4</td><td>11.50</td></tr>
+<tr><th scope="row">20</th><td><code>ev_#5</code></td><td>Reading #5 (oldest)</td><td>17.00</td></tr>
+<tr><th scope="row">21</th><td><code>ev_spread</code></td><td>EV spread (maximum minus minimum)</td><td>7.00</td></tr>
+<tr><th scope="row">22</th><td><code>recommended_development</code></td><td>Recommended development</td><td>N-1</td></tr>
+</tbody></table>
+</details>
+<p>In this example, 1/60 s needs no reciprocity correction, so the corrected time is blank. See the <a href="#filters">filter table</a> for filter codes.</p>
+<h4>Recommended development codes</h4>
+<table>
+<thead><tr><th scope="col">EV spread</th><th scope="col">Line</th><th scope="col">CSV code</th><th scope="col">Development guide</th></tr></thead>
+<tbody>
+<tr><th scope="row">≥ 7.51</th><td><i class="swatch" style="background:#ff453a"></i>Red</td><td>underN-1</td><td>Consider more contraction than N−1</td></tr>
+<tr><th scope="row">6.51–7.50</th><td><i class="swatch" style="background:#ffcc00"></i>Yellow</td><td>N-1</td><td>N−1</td></tr>
+<tr><th scope="row">5.51–6.50</th><td><i class="swatch" style="background:#34c759"></i>Green</td><td>N</td><td>N</td></tr>
+<tr><th scope="row">4.51–5.50</th><td><i class="swatch" style="background:#32ade6"></i>Light blue</td><td>N+1</td><td>N+1</td></tr>
+<tr><th scope="row">≤ 4.50</th><td><i class="swatch" style="background:#007aff"></i>Blue</td><td>overN+1</td><td>Consider more expansion than N+1</td></tr>
+</tbody></table>
+<aside><strong>Blank fields and sharing precautions</strong>
+<ul>
+<li>Latitude and longitude are blank if location access is denied or no location is available.</li>
+<li>Aperture and shutter speed are blank if no combination is selected.</li>
+<li>Corrected time is blank if reciprocity correction does not apply.</li>
+<li>Unused reading slots are blank when there are fewer than five readings.</li>
+<li>With just one reading, EV spread and recommended development are blank.</li>
+<li>The log may contain location data. Check the contents before sharing it with others.</li>
+</ul>
+</aside>
+<h3>Share the shooting log</h3>
+<p>You can manage records in a spreadsheet such as Excel or Numbers.</p>
+<ol>
+<li>Open Settings.</li>
+<li>Under Shooting Log, tap Share Shooting CSV.</li>
+<li>Choose where to save the file or how to share it.</li>
+</ol>
+<h3>Clear the shooting log</h3>
+<p>Clearing removes all shooting records on this device. Save a CSV copy first if you need to keep them.</p>
+<ol>
+<li>Open Settings.</li>
+<li>Tap Clear Shooting Log.</li>
+<li>Tap Clear to confirm.</li>
+</ol>
+<h2 id="filters">2. Filter compensation for black-and-white photography</h2>
+<p>When shooting in black and white, compensate for the light absorbed by the filter.</p>
+<p>The calculator automatically includes the selected filter’s saved adjustment in the initial exposure compensation.</p>
+<h3>Setup</h3>
+<ol>
+<li>Find Filters in Settings.</li>
+<li>Under Active Filter, select Y2, YA3, R1 or CSTM.</li>
+<li>Adjust the compensation for each filter as needed.</li>
+<li>Return to the metering screen and check the name under filter.</li>
+</ol>
+<table>
+<thead><tr><th scope="col">Code</th><th scope="col">Filter</th><th scope="col">Default</th><th scope="col">Range</th></tr></thead>
+<tbody>
+<tr><th scope="row">None</th><td>No filter</td><td>0.0 EV</td><td>Fixed</td></tr>
+<tr><th scope="row">Y2</th><td>Yellow</td><td>+1.0 EV</td><td>0.0–4.0 EV</td></tr>
+<tr><th scope="row">YA3</th><td>Orange</td><td>+2.0 EV</td><td>0.0–4.0 EV</td></tr>
+<tr><th scope="row">R1</th><td>Red</td><td>+3.0 EV</td><td>0.0–4.0 EV</td></tr>
+<tr><th scope="row">CSTM</th><td>Custom</td><td>0.0 EV</td><td>0.0–4.0 EV</td></tr>
+</tbody></table>
+<aside><strong>Remember</strong> to set Active Filter back to None when you remove the filter.
+</aside>
+<ul>
+<li>Each filter can be adjusted from 0.0 to 4.0 EV in thirds of a stop.</li>
+<li>Choose an adjustment appropriate for your filter and film.</li>
+<li>The app adds filter and macro compensation together.</li>
+<li>The shooting log records the filter name and final exposure compensation.</li>
+</ul>
+<h2 id="macro">3. Exposure compensation for macro photography</h2>
+<p>Extending the bellows for macro photography reduces the light reaching the film. Increase exposure to compensate.</p>
+<p>Silver EV calculates the adjustment from the focal length and shutter-to-film distance and applies it in the exposure calculator.</p>
+<h3>Setup</h3>
+<ol>
+<li>Find Lens Information, Macro Photography in Settings.</li>
+<li>Enter the focal length in millimeters in field a (10–600 mm).</li>
+<li>Enter the actual shutter-to-film distance in field c, from a to 1000 mm.</li>
+<li>When c exceeds a, a red Macro badge appears on the metering screen.</li>
+</ol>
+<h3>Calculating exposure compensation</h3>
+<p>The app calculates the exposure factor using the formula below, converts the factor to EV and rounds the result to the nearest third of a stop.</p>
+<p class="formula">Exposure factor = (c / a)<sup>2</sup></p>
+<h4>Example with a 150 mm lens</h4>
+<table>
+<thead><tr><th scope="col">a (mm)</th><th scope="col">c (mm)</th><th scope="col">Factor</th><th scope="col">Adj. (EV)</th></tr></thead>
+<tbody>
+<tr><th scope="row">150</th><td>150</td><td>1.00×</td><td>0.0</td></tr>
+<tr><th scope="row">150</th><td>180</td><td>1.44×</td><td>+0.7</td></tr>
+<tr><th scope="row">150</th><td>200</td><td>1.78×</td><td>+0.7</td></tr>
+<tr><th scope="row">150</th><td>212</td><td>2.00×</td><td>+1.0</td></tr>
+<tr><th scope="row">150</th><td>300</td><td>4.00×</td><td>+2.0</td></tr>
+<tr><th scope="row">150</th><td>450</td><td>9.00×</td><td>+3.3</td></tr>
+<tr><th scope="row">150</th><td>600</td><td>16.00×</td><td>+4.0</td></tr>
+</tbody></table>
+<h4>Combining macro and filter compensation</h4>
+<p>Example with a 150 mm lens, a shutter-to-film distance of 300 mm and a Y2 filter at its default setting.</p>
+<table>
+<thead><tr><th scope="col">Adjustment</th><th scope="col">Compensation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Macro</th><td>+2.0 EV</td></tr>
+<tr><th scope="row">Y2 filter</th><td>+1.0 EV</td></tr>
+<tr><th scope="row">Total</th><td><strong>+3.0 EV</strong></td></tr>
+</tbody></table>
+<p>The calculator starts at +3.0 EV compensation.</p>
+<aside><strong>Macro photography notes</strong>
+<ul>
+<li>After macro photography, set c back to the same value as a.</li>
+<li>Changing focal length a resets c to a. Enter c again for macro photography.</li>
+<li>This approximation uses focal length and shutter-to-film distance. It may be inaccurate for telephoto designs and other lenses whose principal point is far from the shutter.</li>
+</ul>
+</aside>
+<h2 id="custom-film">4. Adding a film that is not listed</h2>
+<p>Use CSTM1, CSTM2 and CSTM3 to save up to three films that are not included in the app.</p>
+<h3>Setup</h3>
+<ol>
+<li>In Settings, tap Film name.</li>
+<li>In Film reciprocity, tap Film name.</li>
+<li>Select CSTM1, CSTM2 or CSTM3.</li>
+<li>Enter the film name.</li>
+<li>Set the nominal ISO speed.</li>
+<li>Enter the maximum uncorrected time in seconds.</li>
+<li>Enter Y.YY and X.XX for the reciprocity correction formula.</li>
+<li>Tap Save at the top right.</li>
+</ol>
+<h3>Fields and limits</h3>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Allowed values</th></tr></thead>
+<tbody>
+<tr><th scope="row">Film name</th><td>CSTM1–CSTM3</td><td>1–20 ASCII letters, digits, spaces, + or -</td></tr>
+<tr><th scope="row">Nominal ISO speed</th><td>100</td><td>1–6400 in thirds of a stop</td></tr>
+<tr><th scope="row">Maximum uncorrected time (seconds)</th><td>1.0</td><td>0.5–119 s, up to one decimal place</td></tr>
+<tr><th scope="row">Y.YY</th><td>1.00</td><td>1.00–5.00, up to two decimals</td></tr>
+<tr><th scope="row">X.XX</th><td>1.00</td><td>1.00–2.00, up to two decimals</td></tr>
+</tbody></table>
+<p>As with built-in films, the nominal ISO speed sets the exposure index when you select a custom film. If the values differ, the app asks you to confirm the change.</p>
+<h3>Reciprocity correction formula</h3>
+<p class="formula">T′ = Y × T<sup>X</sup></p>
+<p>T is the original time in seconds and T′ is the corrected time in seconds. Y and X are the values entered in Y.YY and X.XX. The formula applies when the original time exceeds the maximum uncorrected time.</p>
+<h4>Estimating the constants</h4>
+<p>Use the formula in the film manufacturer’s data sheet to set the constants.</p>
+<p>If no formula is published, a spreadsheet or AI tool can help fit an approximate formula to the manufacturer’s exposure correction table.</p>
+<p>Compare the results with the manufacturer’s examples over the times you expect to use and verify them with test exposures.</p>
+<h2 id="countdown">5. Countdown timer for long exposures</h2>
+<p>Use the countdown timer at the bottom of the exposure calculator to time a long exposure in Bulb mode.</p>
+<h3>Using the timer</h3>
+<ol>
+<li>Select an aperture and shutter speed.</li>
+<li>The timer is available for exposures of at least one second.</li>
+<li>The timer uses the selected shutter speed. When a reciprocity-corrected time appears in parentheses, the timer uses that time instead.</li>
+<li>Tap Start as you open the shutter in Bulb mode.</li>
+<li>Close the shutter manually when the timer reaches zero.</li>
+<li>Tap Reset to restore the starting time.</li>
+</ol>
+<h3>Countdown and end tones</h3>
+<p>Sound is on by default. Tap 🔊 to mute (🔇) and tap again to enable sound. The app remembers your choice.</p>
+<table>
+<thead><tr><th scope="col">Time left</th><th scope="col">Digits</th><th scope="col">Sound when enabled</th></tr></thead>
+<tbody>
+<tr><th scope="row">Over 3 s</th><td>Normal</td><td>Silent</td></tr>
+<tr><th scope="row">3, 2 and 1 s</th><td>Yellow</td><td>One short beep each</td></tr>
+<tr><th scope="row">0 s</th><td>Red</td><td>One long tone</td></tr>
+</tbody></table>
+<p>Exposures under three seconds have only the end tone. The color changes even when muted.</p>
+<h3>Pause and resume</h3>
+<p>Tap Stop to pause and Start to resume from the remaining time.</p>
+<aside><strong>Before shooting</strong>
+<ul>
+<li>Changing the exposure combination resets the timer if the exposure time changes.</li>
+<li>Reset is unavailable during countdown. Tap Stop before Reset.</li>
+<li>The timer prevents Auto-Lock while running. Locking the screen or switching apps may interrupt sound. Check volume and audio output, and keep the calculator open.</li>
+<li>The timer cannot close your camera’s shutter.</li>
+</ul>
+</aside>
+<nav class="back"><a href="#features">Useful Features contents</a><a href="#contents">All sections</a></nav>
+<h1 id="reference">Silver EV User Guide – Reference</h1>
+<nav aria-label="Reference contents">
+<a href="#meter-log">1. Metering log</a>
+<a href="#meter-fields">1.1 Metering log fields</a>
+<a href="#averages">1.2 Average and latest EV</a>
+<a href="#clipping">1.3 Shadow and highlight clipping</a>
+<a href="#modes">2. Exposure control modes</a>
+<a href="#warnings">3. Metering warnings</a>
+<a href="#eligibility">4. Fields used for calibration</a>
+</nav>
+<h2 id="meter-log">1. Metering log</h2>
+<p>The metering log records calibration data and iPhone camera settings to help check accuracy and investigate metering errors.</p>
+<p>Enable Record Metering Log and take a reading. Tapping Save on the Reference meter EV screen appends a row to <code>spot-meter-log.csv</code> (UTF-8). Use Share Metering CSV in Settings to export it. See <a href="#metering">Calibration</a> for instructions.</p>
+<h3 id="meter-fields">1.1 Metering log fields</h3>
+<p>All 33 fields appear in CSV order. Examples illustrate individual field formats.</p>
+<details class="log"><summary>1–10 · Readings and calibration</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV field</th><th scope="col">Description</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><code>recorded_at_local</code></td><td>Time Meter was tapped (local)</td><td>2026/12/29 14:30:15 JST</td></tr>
+<tr><th scope="row">2</th><td><code>sampled_at_local</code></td><td>Sample time (local)</td><td>2026/12/29 14:30:15 JST</td></tr>
+<tr><th scope="row">3</th><td><code>recorded_ev</code></td><td>EV recorded in history</td><td>10.25</td></tr>
+<tr><th scope="row">4</th><td><code>reference_ev</code></td><td>Reference meter EV</td><td>10.3</td></tr>
+<tr><th scope="row">5</th><td><code>average_ev100</code></td><td>Mean uncorrected EV at ISO 100</td><td>10.1523</td></tr>
+<tr><th scope="row">6</th><td><code>sample_ev100</code></td><td>Latest uncorrected EV at ISO 100</td><td>10.1632</td></tr>
+<tr><th scope="row">7</th><td><code>effective_iso</code></td><td>Exposure index (EI)</td><td>100.0</td></tr>
+<tr><th scope="row">8</th><td><code>calibration_ev</code></td><td>Applied calibration adjustment (EV)</td><td>0.1</td></tr>
+<tr><th scope="row">9</th><td><code>spot_diameter_deg</code></td><td>Angular diameter of spot (degrees)</td><td>1.0</td></tr>
+<tr><th scope="row">10</th><td><code>target_horizontal_fov_deg</code></td><td>Target horizontal field of view (degrees)</td><td>16.3</td></tr>
+</tbody></table>
+</details>
+<details class="log"><summary>11–21 · iPhone camera exposure</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV field</th><th scope="col">Description</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">11</th><td><code>shutter_seconds</code></td><td>iPhone exposure time (s)</td><td>0.008</td></tr>
+<tr><th scope="row">12</th><td><code>camera_iso</code></td><td>iPhone camera ISO</td><td>32.0</td></tr>
+<tr><th scope="row">13</th><td><code>f_number</code></td><td>iPhone lens f-number</td><td>1.8</td></tr>
+<tr><th scope="row">14</th><td><code>linear_spot_luminance</code></td><td>Mean linear luminance in spot</td><td>0.1823</td></tr>
+<tr><th scope="row">15</th><td><code>shadow_fraction</code></td><td>Fraction of clipped shadow pixels in spot</td><td>0.012</td></tr>
+<tr><th scope="row">16</th><td><code>highlight_fraction</code></td><td>Fraction of clipped highlight pixels in spot</td><td>0.025</td></tr>
+<tr><th scope="row">17</th><td><code>exposure_mode</code></td><td>Exposure control mode</td><td>normal</td></tr>
+<tr><th scope="row">18</th><td><code>exposure_bias_ev</code></td><td>iPhone exposure bias (EV)</td><td>0.0</td></tr>
+<tr><th scope="row">19</th><td><code>ae_adjusting</code></td><td>Autoexposure adjusting</td><td>false</td></tr>
+<tr><th scope="row">20</th><td><code>display_warning</code></td><td>Metering warning</td><td>Over</td></tr>
+<tr><th scope="row">21</th><td><code>iphone_model</code></td><td>iPhone model</td><td>iPhone SE (2nd generation)</td></tr>
+</tbody></table>
+</details>
+<details class="log"><summary>22–33 · Camera diagnostics</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV field</th><th scope="col">Description</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">22</th><td><code>transfer_function</code></td><td>Video transfer function</td><td>ITU_R_709_2</td></tr>
+<tr><th scope="row">23</th><td><code>global_tone_mapping_enabled</code></td><td>Global tone mapping enabled</td><td>true</td></tr>
+<tr><th scope="row">24</th><td><code>global_tone_mapping_supported</code></td><td>Global tone mapping supported</td><td>true</td></tr>
+<tr><th scope="row">25</th><td><code>white_balance_gains</code></td><td>White balance gains (R/G/B)</td><td>2.1/1.0/1.5</td></tr>
+<tr><th scope="row">26</th><td><code>exposure_target_offset</code></td><td>Exposure target offset (EV)</td><td>0.03</td></tr>
+<tr><th scope="row">27</th><td><code>exposure_duration_source</code></td><td>Source of exposure duration</td><td>AVCaptureDevice</td></tr>
+<tr><th scope="row">28</th><td><code>frame_metadata_available</code></td><td>All three frame exposure values available</td><td>true</td></tr>
+<tr><th scope="row">29</th><td><code>spot_pixel_count</code></td><td>Number of metered pixels</td><td>3420</td></tr>
+<tr><th scope="row">30</th><td><code>frame_shutter_seconds</code></td><td>Frame exposure time (s)</td><td>0.008</td></tr>
+<tr><th scope="row">31</th><td><code>frame_iso</code></td><td>Frame ISO</td><td>32.0</td></tr>
+<tr><th scope="row">32</th><td><code>frame_f_number</code></td><td>Frame f-number</td><td>1.8</td></tr>
+<tr><th scope="row">33</th><td><code>average_includes_ae_adjusting</code></td><td>Average includes samples taken during autoexposure adjustment</td><td>false</td></tr>
+</tbody></table>
+</details>
+<h3 id="averages">1.2 Average and latest EV</h3>
+<p><code>average_ev100</code> is the mean uncorrected EV over the last 0.6 seconds. <code>sample_ev100</code> is the uncorrected EV from the latest frame. Both use ISO 100. Calibration uses the <strong>average</strong>.</p>
+<h3 id="clipping">1.3 Shadow and highlight clipping</h3>
+<p>The app checks each pixel in the spot using red, green and blue (RGB) values from 0 to 255.</p>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Condition</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>shadow_fraction</code></th><td>Shadow clipping – all RGB values ≤ 7</td></tr>
+<tr><th scope="row"><code>highlight_fraction</code></th><td>Highlight clipping – all RGB values ≥ 248</td></tr>
+</tbody></table>
+<p>Each fraction ranges from 0 to 1. For example, 0.25 means 25% of the pixels in the spot. If either fraction reaches 25%, the reading is excluded from point generation.</p>
+<h2 id="modes">2. Exposure control modes</h2>
+<table>
+<thead><tr><th scope="col">exposure_mode</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">normal</th><td>Normal</td></tr>
+<tr><th scope="row">highBrightness</th><td>High brightness</td></tr>
+<tr><th scope="row">lowBrightness</th><td>Low brightness</td></tr>
+</tbody></table>
+<h2 id="warnings">3. Metering warnings</h2>
+<table>
+<thead><tr><th scope="col">display_warning</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Blank</th><td>No warning</td></tr>
+<tr><th scope="row">Over</th><td>Highlight clipping warning</td></tr>
+<tr><th scope="row">Under</th><td>Shadow clipping warning</td></tr>
+</tbody></table>
+<h2 id="eligibility">4. Fields used for calibration</h2>
+<p>Generate Points from Log uses readings that meet these criteria. Numbers refer to CSV columns.</p>
+<table class="criteria">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV field</th><th scope="col">Purpose or requirement</th></tr></thead>
+<tbody>
+<tr><th scope="row">4</th><td><code>reference_ev</code></td><td>Valid reference EV</td></tr>
+<tr><th scope="row">5</th><td><code>average_ev100</code></td><td>Valid mean uncorrected EV</td></tr>
+<tr><th scope="row">7</th><td><code>effective_iso</code></td><td>Positive EI used to convert reference EV to ISO 100</td></tr>
+<tr><th scope="row">15</th><td><code>shadow_fraction</code></td><td>Below 0.25</td></tr>
+<tr><th scope="row">16</th><td><code>highlight_fraction</code></td><td>Below 0.25</td></tr>
+<tr><th scope="row">19</th><td><code>ae_adjusting</code></td><td>false (exposure settled)</td></tr>
+<tr><th scope="row">20</th><td><code>display_warning</code></td><td>Blank</td></tr>
+<tr><th scope="row">21</th><td><code>iphone_model</code></td><td>Same iPhone model. Older logs with a blank model also qualify.</td></tr>
+<tr><th scope="row">33</th><td><code>average_includes_ae_adjusting</code></td><td>false (no samples during adjustment)</td></tr>
+</tbody></table>
+<p>After rounding uncorrected EV to the nearest 0.1 EV, at least two distinct brightness levels must remain.</p>
+<nav class="back"><a href="#reference">Reference contents</a><a href="#contents">All sections</a></nav>
+</main>
+</body>
+</html>

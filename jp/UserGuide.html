@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Silver EV 使用方法</title>
+<style>
+  body { margin:0; background:#fff; color:#202124; font:1rem/1.75 system-ui,sans-serif; }
+  main { max-width:44rem; margin:auto; padding:1.5rem clamp(1rem,5vw,3rem) 3rem; }
+  h1,h2,h3 { line-height:1.45; text-wrap:balance; }
+  h1 { font-size:1.55rem; margin:0; }
+  h2 { font-size:1.2rem; border-top:1px solid #8886; padding-top:1em; margin-top:1.7em; }
+  h3 { font-size:1rem; margin-bottom:.3rem; }
+  p { margin:.6em 0; }
+  ol { padding-inline-start:1.5em; }
+  li+li { margin-top:.6em; }
+  figure { margin:1.2rem 0; }
+  figcaption { font-size:.9rem; margin-top:.45em; }
+  .sample { color:white; background:#17181a; border-radius:12px; padding:.7em; font:1rem/1.6 ui-monospace,monospace; }
+  .history { display:flex; gap:.35rem; flex-wrap:wrap; text-align:center; }
+  .history span { flex:1; background:#292b2f; padding:.3rem; border-radius:6px; }
+  .history b { display:block; color:#ccc; font-size:.85em; }
+  .history .active { outline:2px solid #d6f75c; }
+  .active b { color:#d6f75c; }
+  .pair { display:flex; justify-content:space-around; padding:.25rem; border-radius:5px; }
+  .chosen { color:#141414; background:#4dadf7; font-weight:bold; }
+  @media (prefers-color-scheme:dark) { body { background:#101011; color:#ededee; } }
+  html { scroll-padding-top:1rem; }
+  nav { display:grid; gap:.5em; margin:1em 0; }
+  nav a { padding:.45em .75em; background:#8882; border-radius:8px; }
+  a,summary { color:#145ca8; text-underline-offset:.2em; }
+  @media (prefers-color-scheme:dark) { a,summary { color:#87c5ff; } }
+  #calibration, #advanced { margin-top:2em; }
+  h4 { margin:1.8em 0 .5em; line-height:1.5; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; line-height:1.5; font-variant-numeric:tabular-nums; margin:1em 0; }
+  th,td { text-align:start; padding:.5em .35em; border:1px solid #8886; overflow-wrap:anywhere; }
+  th { background:#8882; }
+  aside,details { margin:1em 0; padding:.8em 1em; background:#8882; border-radius:8px; }
+  aside { border-inline-start:4px solid #d6ad30; }
+  mark { background:#ffda35; color:#151515; padding:.1em .3em; border-radius:4px; }
+  .scale { display:flex; border:1px solid #888; border-radius:6px; overflow:hidden; }
+  .scale span { flex:1; text-align:center; font:bold clamp(.62rem,3vw,.9rem)/3 system-ui; }
+  .swatch { display:inline-block; width:.85em; height:.85em; border-radius:50%; margin-right:.3em; border:1px solid #8886; }
+  #advanced ~ table tbody th { font-weight:500; }
+  #advanced ~ table td { vertical-align:middle; }
+  #advanced ~ ol ul { padding-inline-start:1.15em; margin-top:.6em; }
+  #basics, #features, #reference { margin-top:2em; }
+  .contents a { display:grid; gap:.2em; padding:.8em 1em; text-decoration:none; }
+  .contents small { color:#45474d; font-size:.9rem; line-height:1.5; }
+  @media (prefers-color-scheme:dark) { .contents small { color:#c7cbd1; } }
+  .back { margin:2em 0; }
+  .formula { text-align:center; font-size:1.15rem; padding:.7em; background:#8882; border-radius:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  code { overflow-wrap:anywhere; font-size:.9em; }
+  .log { padding:.7em; }
+  .log table { margin-bottom:0; }
+  .fields, .criteria { table-layout:fixed; }
+  .fields th:first-child, .criteria th:first-child { width:2.1em; }
+  .fields td:first-of-type, .criteria td:first-of-type { width:35%; }
+  @media (max-width: 36rem) {
+    .fields, .fields tbody { display:block; }
+    .fields thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .fields tbody tr { display:grid; grid-template-columns:2.3em minmax(0,1fr); padding:.65em 0; border-top:1px solid #8886; }
+    .fields tbody th, .fields tbody td { border:none; padding:.1em; }
+    .fields tbody th { background:transparent; grid-row:1/4; }
+    .fields tbody td { grid-column:2; }
+    .fields tbody td:first-of-type { width:auto; font-weight:600; }
+    .fields tbody td:last-child::before { content:"記録例　"; }
+    .fields tbody td:last-child { font-variant-numeric:tabular-nums; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1 id="contents">Silver EV 使用方法</h1>
+<h2>総合目次</h2>
+<nav class="contents" aria-label="総合目次">
+<a href="#basics"><b>基本編</b><small>初期設定から測光・露出計算まで</small></a>
+<a href="#calibration"><b>キャリブレーション編</b><small>画角調整と測光値の校正</small></a>
+<a href="#advanced"><b>応用編</b><small>ゾーン配置、実効感度と現像時間の測定</small></a>
+<a href="#features"><b>便利な機能</b><small>撮影ログ、フィルター、マクロ撮影、フィルムの追加、タイマー</small></a>
+<a href="#reference"><b>参考情報</b><small>測光ログの33項目と校正データの採用条件</small></a>
+</nav>
+<h1 id="basics">Silver EV 使用方法｜基本編</h1>
+<nav aria-label="基本編の目次">
+<a href="#basic-1">1. 初回起動時の確認</a>
+<a href="#basic-2">2. 表示オプションを設定する</a>
+<a href="#basic-3">3. フィルムとレンズを設定する</a>
+<a href="#basic-4">4. 明るさを測る</a>
+<a href="#basic-5">5. 測光履歴から値を選ぶ</a>
+<a href="#basic-6">6. 露出計算を開く</a>
+<a href="#basic-7">7. 絞りとシャッタースピードを選ぶ</a>
+<a href="#basic-8">8. メイン画面に戻る</a>
+</nav>
+<nav><a href="#contents">総合目次へ</a></nav>
+<p>Silver EVは、フィルム写真の撮影を支援するためのアプリです。特に、ゾーンシステムを用いた白黒写真の露出決定に役立つように設計されています。</p>
+<p>スポット測光機能とゾーンシステムに対応した露出計算機能により、被写体の輝度分布を把握し、撮影者が意図する階調表現に応じた露出を決定することができます。</p>
+<p>また、相反則不軌補正、フィルター補正、マクロ撮影時の露出補正、撮影データの記録など、フィルム写真の撮影に役立つ機能を備えています。</p>
+<p>まずは、被写体の明るさを1か所で測り、その値から撮影に使う組み合わせを選んでみましょう。</p>
+
+<h2 id="basic-1">1. 初回起動時の確認</h2>
+<p>「ご使用前に」を読み、<strong>「確認しました」</strong>をタップします。「免責事項および使用上の注意（全文）」を開いた場合は、「閉じる」で確認画面に戻ります。</p>
+<p>カメラへのアクセスを求められたら許可してください。許可しなかった場合は、メイン画面の「設定を開く」からカメラの使用を許可できます。</p>
+
+<h2 id="basic-2">2. 表示オプションを設定する</h2>
+<p>メイン画面右上の歯車をタップして「設定」を開き、「表示オプション」まで下にスクロールします。</p>
+<ul>
+<li><strong>言語 / Language</strong><br>日本語と英語に対応しています。希望する言語で表示されない場合は、「日本語」または「English」を選びます。</li>
+<li><strong>左利き用レイアウト</strong><br>左手で操作する場合はオンにします。「測光」ボタンと最新の測光履歴（#1）が左側に移ります。</li>
+<li><strong>カメラ画面をモノクロ表示</strong><br>プレビューをカラーで確認したい場合はオフにします。</li>
+</ul>
+
+<h2 id="basic-3">3. フィルムとレンズを設定する</h2>
+<p>「設定」の一番上に戻ります。ここでは、フィルムに ILFORD HP5+、レンズに 150 mm F5.6 を使う場合を例に説明します。</p>
+<h3>フィルム名を選ぶ</h3>
+<ol>
+<li>「フィルム名」をタップし、「フィルムの相反則不軌」画面でもう一度「フィルム名」をタップします。</li>
+<li>一覧から、カメラに入れたフィルムの名前を選びます。例では「ILFORD HP5+」です。</li>
+<li>「実効感度の変更」が表示されたら「変更する」をタップします。フィルムの公称ISO感度が自動で設定されます。感度が変わると、それまでの測光履歴は消去されます。</li>
+<li>画面左上の戻るボタンで「設定」に戻ります。</li>
+</ol>
+<h3>撮影に使うレンズの情報を入力する</h3>
+<p>「レンズ情報,マクロ撮影」で、レンズに刻印されている数値を入力します。</p>
+<p><strong>a:レンズの焦点距離</strong>（10〜600 mm）<br>150 mm のレンズなら「150」と入力します。</p>
+<p><strong>b:レンズの開放F値</strong>（1.0〜13.0）<br>レンズの絞りを最も開いたときのF値です。開放F5.6なら「5.6」と入力します。撮影時に使う絞りは後で選びます。</p>
+<p>通常の撮影では、初期設定のまま「c」の値を「a」と同じにしておきます。焦点距離を変更すると「c」も同じ値になります。</p>
+<p>キーボードが出ている場合は「完了」で閉じ、設定画面右上の「完了」をタップします。</p>
+
+<h2 id="basic-4">4. 明るさを測る</h2>
+<ol>
+<li>iPhoneの背面カメラを被写体に向け、明るさを測りたい部分を画面中央の測光円に収めます。</li>
+<li>iPhoneを動かさず、画面上部の「LIVE EV」の数値が安定するのを待ちます。EVは明るさを表す値です。</li>
+<li>画面下の<strong>「測光」</strong>をタップします。そのときのEVが「測光履歴」に追加されます。</li>
+</ol>
+<p>明るさの違う部分を比較したいときは、測光円を別の場所に合わせて、もう一度「測光」をタップします。</p>
+
+<h2 id="basic-5">5. 測光履歴から値を選ぶ</h2>
+<p>履歴には直近の5件が表示されます。測光直後は最新の<strong>#1</strong>が選ばれているので、その値を使う場合はそのまま次へ進めます。</p>
+<p>前の値を使うときは、使いたいEVの枠をタップします。選んだ枠が黄緑色で囲まれます。</p>
+<figure>
+<div class="sample history"><span><b>#3</b>12.00</span><span class="active"><b>#2</b>14.00</span><span><b>#1</b>13.00</span></div>
+<figcaption>表示例（履歴の一部）：1回前の #2、EV 14.00 を選択した状態です。</figcaption>
+</figure>
+
+<h2 id="basic-6">6. 露出計算を開く</h2>
+<p>画面下の<strong>「露出計算」</strong>をタップします。選んだ履歴のEVをもとに、絞りとシャッタースピードの組み合わせが表示されます。</p>
+<p>ボタンを押せないときは、測光履歴に値があり、選んだEVが0〜20の範囲内か確認してください。</p>
+
+<h2 id="basic-7">7. 絞りとシャッタースピードを選ぶ</h2>
+<p>一覧の左側が絞り、右側がシャッタースピードです。一覧を上下にスクロールして、撮影に使いたい組み合わせの行をタップします。</p>
+<figure>
+<div class="sample">
+<div class="pair"><span>f/8.0</span><span>1/250</span></div>
+<div class="pair chosen"><span>f/11</span><span>1/125</span></div>
+<div class="pair"><span>f/16</span><span>1/60</span></div>
+</div>
+<figcaption>EV 14、露出補正なしの表示例（抜粋）。青い行は絞りF11、シャッタースピード1/125秒です。</figcaption>
+</figure>
+<p>使いたい絞りを先に決めたら、同じ行の右側の値を読み取ります。シャッタースピードを先に決めた場合は、同じ行の左側で絞りを確認します。</p>
+<p>すでに青い行が希望の組み合わせなら、タップは不要です。選択中の行をもう一度タップすると選択が解除されます。</p>
+<p>長時間露光で秒数が括弧内に表示された場合は、その値がフィルムの相反則不軌を補正した露光時間です。</p>
+<p><strong>選んだ絞りとシャッタースピードを、撮影に使うカメラに手動で設定してください。</strong></p>
+
+<p>露光時間が1秒以上のときは、<a href="#countdown">予告音と終了音付きのカウントダウンタイマー</a>を使えます。</p>
+
+<h2 id="basic-8">8. メイン画面に戻る</h2>
+<p>画面左上の<strong>「Silver EVに戻る」</strong>をタップします。別の場所を測るには、測光円を合わせ直して「測光」をタップしてください。</p>
+<p>iPhoneによって測光特性が異なるため、使用前のキャリブレーションと、大切な撮影の前のテスト撮影をおすすめします。</p>
+<nav class="back"><a href="#basics">基本編の目次へ</a><a href="#contents">総合目次へ</a></nav>
+<h1 id="calibration">Silver EV 使用方法｜キャリブレーション編</h1>
+<nav aria-label="キャリブレーション編の目次">
+<a href="#about">1. キャリブレーションについて</a>
+<a href="#settings">2. 設定項目</a>
+<a href="#tools">3. 必要な道具</a>
+<a href="#angles">4. 水平画角と測光円の調整</a>
+<a href="#metering">5. 測光値のキャリブレーション</a>
+<a href="#correction">5.3 EV補正の仕組み</a>
+</nav>
+<h2 id="about">1. キャリブレーションについて</h2>
+<p>iPhoneの機種や個体によって、カメラの測光特性に違いがあります。キャリブレーションを行うと、アプリの測光値を基準となる露出計の測光値に近づけることができます。</p>
+<p>Silver EVは、明るさによって異なる測光誤差を補正するため、多点EVキャリブレーションを採用しています。暗い場所から明るい場所まで、最大10点の補正値を登録できます。ご使用前にキャリブレーションを行うことをおすすめします。</p>
+<aside><strong>ご自身での校正が難しい場合</strong><p>「設定」→「キャリブレーション」→「使用する設定」で、iPhone SE（第2世代）用の「SE2」を選択できます。現在のSE2は補正量がゼロの仮設定で、測光値は変わりません。</p></aside>
+<h2 id="settings">2. キャリブレーションの設定</h2>
+<p>「設定」→「キャリブレーション」を開きます。設定を編集するには「使用する設定」で<strong>「CAL Mode」</strong>を選択します。</p>
+<table>
+<tr><th>設定項目</th><th>説明</th></tr>
+<tr><th>使用する設定</th><td>CAL Mode、SE2、保存済みプリセットから選びます。</td></tr>
+<tr><th>多点補正を使用</th><td>登録したEV補正値の有効・無効を切り替えます。</td></tr>
+<tr><th>補正値を編集</th><td>「EV校正」画面で補正値を作成・編集します。</td></tr>
+<tr><th>高輝度モード</th><td>高輝度モードのオン・オフを切り替えます。</td></tr>
+<tr><th>水平画角</th><td>ファインダーに映る横方向の範囲を調整します。</td></tr>
+<tr><th>測光円の画角</th><td>スポット測光の範囲を調整します。</td></tr>
+<tr><th>プリセットとして保存</th><td>現在の設定に名前を付けて保存します。</td></tr>
+</table>
+<h2 id="tools">3. キャリブレーションに必要な道具</h2>
+<ol type="a">
+<li><strong>画角調整用の目盛り</strong><br>紙に長さ50〜100 cmの直線を引き、1 cmごとに印を付けます。</li>
+<li><strong>基準となる露出計</strong><br>EVを表示できるスポット露出計をおすすめします。スポット測光ができるカメラを使う場合は、絞りとシャッタースピードからEVを読み取れる「EV別・等価露出早見表（ISO 100基準）」を用意します。</li>
+<li><strong>光沢のない無彩色の紙</strong><br>白や黒の画用紙、グレーカードなどを用意します。</li>
+<li><strong>照明2灯</strong><br>例として、カラー用レフランプ（500 W）、ライトホルダー、ライトスタンドを各2つ用意します。</li>
+</ol>
+<h2 id="angles">4. 水平画角と測光円の画角の調整</h2>
+<p>初期値はiPhone SE（第2世代）で、スポット露出計（Pentax Spotmeter V）に近い見え方になるように設定しています。距離2 mで、画面の横幅は約58 cm、測光円の直径は約4 cmが目安です。</p>
+<p>機種によって見える範囲が異なる場合があります。初期値のままで問題なければ、<a href="#metering">手順5</a>へ進んでください。</p>
+<ol>
+<li>目盛りを付けた紙を壁に水平に貼ります。</li>
+<li>壁から2 m離れてスポット露出計をのぞき、画面の横幅と測光円の直径がそれぞれ何cmかを記録します。</li>
+<li>「キャリブレーション」→「使用する設定」で「CAL Mode」を選びます。</li>
+<li>iPhoneを同じ距離から壁に向けます。横幅は「水平画角」、円の直径は「測光円の画角」で調整します。設定と測光画面を行き来しながら、記録した長さに合わせます。</li>
+</ol>
+<table>
+<tr><th>項目</th><th>初期値</th><th>調整範囲</th><th>調整単位</th></tr>
+<tr><th>水平画角</th><td>16.3°</td><td>10.0〜20.0°</td><td>0.1°</td></tr>
+<tr><th>測光円の画角</th><td>1.0°</td><td>1.0〜3.0°</td><td>0.1°</td></tr>
+</table>
+<h2 id="metering">5. 測光値のキャリブレーション</h2>
+<h3 id="steps">5.1 測光値のキャリブレーションの流れ</h3>
+<p>各項目をタップすると、その手順に移動します。</p>
+<ol>
+<li><a href="#step1">測光ログを有効にする</a></li>
+<li><a href="#step2">基準となる露出計を設定する</a></li>
+<li><a href="#step3">測光ログを初期化する</a></li>
+<li><a href="#step4">照明をセットする</a></li>
+<li><a href="#step5">測光して基準の露出計の値を記録する</a></li>
+<li><a href="#step6">照明の条件を変えて測光を繰り返す</a></li>
+<li><a href="#step7">補正値を初期化する</a></li>
+<li><a href="#step8">測光ログから補正値を作成して保存する</a></li>
+<li><a href="#step9">フィールドでテストして補正値を微調整する</a></li>
+<li><a href="#step10">プリセットに保存する</a></li>
+<li><a href="#step11">キャリブレーションを終了する</a></li>
+</ol>
+<h3>5.2 測光から保存まで</h3>
+<h4 id="step1">5.2.1 測光ログを有効にする</h4>
+<p>「設定」→「キャリブレーション用の測光ログ」で「測光ログを記録」をオンにします。確認ダイアログが表示されたら、基準の露出計がISO 100になっていることを確認し、「OK」をタップします。</p>
+<p>測光画面に<mark>Calibrating…</mark>と表示され、次の設定が変わります。</p>
+<table><tr><th>フィルムの種類</th><td>None</td></tr><tr><th>実効感度</th><td>100</td></tr><tr><th>測光履歴</th><td>初期化されます</td></tr></table>
+<h4 id="step2">5.2.2 基準となる露出計を設定する</h4>
+<p>基準の露出計の感度は<strong>ISO 100</strong>に設定し、校正が終わるまで変更しないでください。</p>
+<h4 id="step3">5.2.3 測光ログを初期化する</h4>
+<p>画面の測光履歴が消えても、保存済みの測光ログは残ります。今回の記録だけを使う場合は「測光ログを初期化」をタップし、確認画面で「初期化」を選びます。過去の記録を残したい場合は、先に「測光ログCSVを共有」で保存してください。</p>
+<h4 id="step4">5.2.4 照明をセットする</h4>
+<p>無彩色の紙を均一に照らします。紙の色や照明を調整して、次のいずれかに近い明るさにします。</p>
+<p class="sample">EV 1、3、5、7、9、11、13、15、17、19</p>
+<p>目標値にぴったり合わせる必要はありません。実際の撮影で使う明るさの範囲をまんべんなくカバーし、測定中は明るさを一定に保ってください。</p>
+<h4 id="step5">5.2.5 測光して基準の露出計の値を記録する</h4>
+<ol>
+<li>基準の露出計で紙を測り、アプリの測光円を同じ部分に合わせます。自分やiPhoneの影が入らないようにします。</li>
+<li>LIVE EVが安定したら「測光」をタップします。</li>
+<li>「露出計のEV」に基準の露出計が示した値を小数第1位まで入力し、「保存」をタップします。</li>
+<li>測定のばらつきを考慮し、同じ明るさで<strong>5回以上</strong>記録します。明るさが変わらないと確かめられる場合は、2回目以降も最初の露出計の値を入力できます。</li>
+</ol>
+<h4 id="step6">5.2.6 照明の条件を変えて測光を繰り返す</h4>
+<p>別の明るさに調整し、手順5.2.4〜5.2.5を繰り返します。最初の条件を含めて10段階、各5回以上、合計50件以上が目安です。</p>
+<h4 id="step7">5.2.7 補正値を初期化する</h4>
+<p>「使用する設定」で「CAL Mode」を選びます。以前の補正値を残すには、削除する前に<a href="#step10">プリセットとして保存</a>してください。</p>
+<p>「キャリブレーション」→「補正値を編集」で「EV校正」を開きます。既存の補正値を消す場合は「補正前EV,露出計EVを全て削除」をタップし、「OK」で確定します。測光ログは残ります。多点補正はオフになりますが、新しい補正値を保存すると自動でオンになります。</p>
+<h4 id="step8">5.2.8 測光ログから補正値を作成して保存する</h4>
+<p>「EV校正」で<strong>「ログから初期値を作成」</strong>をタップします。測光ログから補正点が作成され、次のようなメッセージが表示されます。</p>
+<aside>10点を設定しました。確認して「保存」を押してください。</aside>
+<p>入力欄は作成された初期値に置き換わります。この時点ではまだ保存されていません。内容を確認し、右上の<strong>「保存」</strong>をタップします。</p>
+<details><summary>参考：初期値の計算方法</summary><ol>
+<li>補正前EVを0.1 EV単位でまとめます。</li>
+<li>同じ明るさの露出計EVから中央値を求めます。</li>
+<li>同じ明るさの記録が4件以上あれば、大きく外れた値を除外します。</li>
+<li>測光範囲全体に分散するように最大10点を選びます。</li>
+<li>明るさの順序が逆転しないように調整します。</li>
+</ol></details>
+<h4 id="step9">5.2.9 フィールドでテストして補正値を微調整する</h4>
+<p>実際の撮影場所で同じ部分を測り、補正後のアプリのEVと基準の露出計のEVを比較します。差が気になる場合は<a href="#correction">5.3 EV補正の仕組み</a>を参考に、「補正値を編集」で該当する数値を書き換えます。</p>
+<p>補正前の値を測り直すときは「多点補正を使用」をオフにし、実効感度を100にします。左にアプリの「補正前EV」、右に基準の「露出計EV」を入力します。例えば6.0 EVと6.4 EVなら、右欄に入力するのは<strong>6.4</strong>です。</p>
+<ul>
+<li>登録できるのは2〜10点です。補正前EVは重複できません。</li>
+<li>補正前EVが大きくなるにつれて、露出計EVは同じか大きい値にします。</li>
+<li>使わない行や削除する行は、左右とも空欄にします。</li>
+<li>入力順は自由です。保存時に補正前EVの昇順に並びます。</li>
+</ul>
+<p>条件を満たすと「保存」をタップできます。保存後は「キャリブレーション」画面で「多点補正を使用」がオンになっていることを確認します。</p>
+<h4 id="step10">5.2.10 プリセットに保存する</h4>
+<p>「キャリブレーション」画面で「プリセットとして保存」をタップし、名前を入力して「保存」をタップします。</p>
+<p>多点補正のオン・オフ、EV補正値、高輝度モード、水平画角、測光円の画角がまとめて保存されます。SE2とは別に2件まで保存できます。</p>
+<p>保存したプリセットは「使用する設定」で選びます。補正値を編集するときは「CAL Mode」に戻ります。</p>
+<h4 id="step11">5.2.11 キャリブレーションを終了する</h4>
+<ol><li>「設定」に戻り、「測光ログを記録」をオフにします。</li>
+<li>「完了」をタップして、測光画面から「Calibrating…」が消えたことを確認します。</li>
+<li>「設定」で撮影に使うフィルムと実効感度を設定します。</li></ol>
+<aside><strong>撮影前にご確認ください</strong><p>測光ログをオフにしても、フィルムの種類と実効感度は元の設定に戻りません。</p></aside>
+<h3 id="correction">5.3 EV補正の仕組み</h3>
+<p>登録した補正点の間は、前後の点を直線で結んで補正後のEVを求めます（直線補間）。次の2点を登録した例を見てみましょう。</p>
+<table>
+<tr><th>補正前EV</th><th>露出計EV</th></tr>
+<tr><td>6.0</td><td>6.4</td></tr>
+<tr><td>10.0</td><td>10.0</td></tr>
+</table><p>補正結果は次のようになります。</p><table>
+<tr><th>補正前EV</th><th>補正後EV</th><th>補正量</th></tr>
+<tr><td>6.0</td><td>6.4</td><td>+0.4</td></tr>
+<tr><td>7.0</td><td>7.3</td><td>+0.3</td></tr>
+<tr><td>8.0</td><td>8.2</td><td>+0.2</td></tr>
+<tr><td>9.0</td><td>9.1</td><td>+0.1</td></tr>
+<tr><td>10.0</td><td>10.0</td><td>0.0</td></tr>
+</table>
+<table>
+<tr><th>測光範囲</th><th>補正方法</th></tr>
+<tr><th>最小登録EV未満</th><td>最も暗い点の補正量を適用</td></tr>
+<tr><th>登録範囲内</th><td>前後の点から直線補間</td></tr>
+<tr><th>最大登録EV超過</th><td>最も明るい点の補正量を適用</td></tr>
+</table>
+<p>上の例では6.0 EV未満は＋0.4 EV、10.0 EVを超えると補正量は0 EVです。露出計算の対応範囲（EV 0〜20）を広く使う場合は、EV 0付近とEV 20付近にも補正点を設けることをおすすめします。</p>
+<nav class="back"><a href="#calibration">キャリブレーション編の目次へ</a><a href="#contents">総合目次へ</a></nav>
+<h1 id="advanced">Silver EV 使用方法｜応用編</h1>
+<nav aria-label="応用編の目次">
+<a href="#visualization">1. ビジュアライゼーション</a>
+<a href="#zones">2. ゾーン</a>
+<a href="#workflow">3. ビジュアライゼーションへの本アプリの活用</a>
+<a href="#range">3.1 測光と履歴の色分け</a>
+<a href="#placement">3.2 露出計算とゾーンの配置</a>
+<a href="#ei">4. フィルムの実効感度を測定する</a>
+<a href="#development">5. フィルムの現像時間を決める</a>
+</nav>
+<h2 id="visualization">1. ビジュアライゼーション</h2>
+<p>被写体を前にしたときの第一印象から、最終的なプリントの姿をありありとイメージすることを、アンセル・アダムスはビジュアライゼーション（Visualization）と表現しました。</p>
+<p>経験を積むと、被写体を肉眼で見ながら、最終プリントで光や影をどのような階調で表現したいかを、身につけた階調の尺度に基づいて判断できるようになります。</p>
+<p>そのうえで、スポット露出計を使って被写体各部のEVを測定し、表現意図に合わせて露光量を決定します。</p>
+<h2 id="zones">2. ゾーン</h2>
+<p>ゾーンシステムでは、被写体の明るさを1絞り（1 EV）ずつの間隔で区分し、Zone 0からZone Xまでの11段階で表します。</p>
+<p>Zone 0は最も深い黒、Zone Xは印画紙自体の白、Zone Vはその中間のグレーに相当します。</p>
+<p>Zone IIはわずかに質感を識別できる黒、Zone VIIIはわずかに質感を識別できる白に相当します。ここでは、質感を残したい範囲（テクスチャーレンジ）の両端として使います。</p>
+<figure><div class="scale" aria-hidden="true"><span style="background:hsl(0 0% 0%);color:white">0</span><span style="background:hsl(0 0% 10%);color:white">I</span><span style="background:hsl(0 0% 20%);color:white">II</span><span style="background:hsl(0 0% 30%);color:white">III</span><span style="background:hsl(0 0% 40%);color:white">IV</span><span style="background:hsl(0 0% 50%);color:black">V</span><span style="background:hsl(0 0% 60%);color:black">VI</span><span style="background:hsl(0 0% 70%);color:black">VII</span><span style="background:hsl(0 0% 80%);color:black">VIII</span><span style="background:hsl(0 0% 90%);color:black">IX</span><span style="background:hsl(0 0% 100%);color:black">X</span></div><figcaption>ゾーンスケールの模式図。隣り合うゾーンの差は1 EVです。</figcaption></figure>
+<p>本アプリでは、露出計算画面にZone IからZone IXまでの9段階を表示します。</p>
+<h2 id="workflow">3. ビジュアライゼーションへの本アプリの活用</h2>
+<p>Silver EVは、PENTAXの回転ダイヤル式スポット露出計を使うときと同じように、撮影者が自分で各部の階調を決められるように設計しています。まず被写体各部を測光し、次に露出計算画面で各部をどのゾーンに配置するか確認します。</p>
+<h3 id="range">3.1 測光</h3>
+<ol>
+<li>測光履歴のリセットボタン（↺）をタップします。</li>
+<li>測りたい部分に測光円を合わせ、LIVE EVが安定したら「測光」をタップします。次のうち、特に暗部と明部の2か所を測ります。
+<ul><li>質感を残したい最も暗い部分（Zone II）</li><li>質感を残したい最も明るい部分（Zone VIII）</li><li>18％グレーで表現したい部分（Zone V）</li><li>表現したい濃度が決まっている部分（Zone III〜VII）</li></ul></li>
+<li>測光履歴が2件以上になると、履歴の下に線が表示されます。線の色は、履歴にあるすべてのEVの最大値と最小値の差を示します。</li>
+</ol>
+<p>履歴には小数第2位までのEVが最大5件表示され、最新の値が自動で選択されます。6件目を測ると最も古い値が消えます。意図した暗部と明部が履歴に残っていることを確認してください。</p>
+<p>例えば暗部がEV 7.00、明部がEV 13.00なら、差は<strong>6.00 EV</strong>です。線は緑になり、N現像が目安です。</p>
+<table>
+<thead><tr><th scope="col">EV差</th><th scope="col">表示色</th><th scope="col">現像方法の目安</th></tr></thead>
+<tbody>
+<tr><th scope="row">7.51以上</th><td><i class="swatch" style="background:#ff453a"></i>赤</td><td>N−1を超える調整を検討</td></tr>
+<tr><th scope="row">6.51〜7.50</th><td><i class="swatch" style="background:#ffcc00"></i>黄</td><td>N−1</td></tr>
+<tr><th scope="row">5.51〜6.50</th><td><i class="swatch" style="background:#34c759"></i>緑</td><td>N</td></tr>
+<tr><th scope="row">4.51〜5.50</th><td><i class="swatch" style="background:#32ade6"></i>ライトブルー</td><td>N+1</td></tr>
+<tr><th scope="row">4.50以下</th><td><i class="swatch" style="background:#007aff"></i>ブルー</td><td>N+1を超える調整を検討</td></tr>
+</tbody></table>
+<p>現像方法は、使用するフィルムや現像液、印画紙に応じて判断します。アプリが表示するのは輝度差を示す色です。現像時間の決め方は<a href="#development">第5章</a>を参照してください。</p>
+<ul>
+<li><strong>N現像（ノーマル現像）</strong>　Zone VIIIのハイライトが目的のネガ濃度になる標準の現像です。</li>
+<li><strong>N−1現像（マイナス現像）</strong>　より広い輝度範囲を再現するため、現像時間を短くします。Zone IXのネガ濃度をN現像のZone VIIIに近づけます。</li>
+<li><strong>N+1現像（プラス現像）</strong>　輝度差の小さい被写体のコントラストを高めるため、現像時間を長くします。Zone VIIのネガ濃度をN現像のZone VIIIに近づけます。</li>
+</ul>
+<h3 id="placement">3.2 露出計算</h3>
+<h4>（a）標準的な輝度差の被写体をZone V基準で撮影する</h4>
+<ol>
+<li>測光履歴から、Zone Vで表現したい部分のEVを選択します。</li>
+<li>「露出計算」をタップします。選択できる計算範囲はEV 0〜20です。</li>
+<li>選択した測光値に最も近い1/3 EV単位の値がZONE V EVに設定され、それを基準としてZone IからZone IXまでのEVが表示されます。画面上部には「選択 EV」と、履歴が2件以上ある場合は最小値（Min）と最大値（Max）が表示されます。</li>
+<li>MinがZone II、MaxがZone VIIIの値に近いか確認します。差が大きいときは（b）、小さいときは（c）を参照します。</li>
+<li>表現意図に合わせて絞りとシャッタースピードの組み合わせをタップします。原則1/3段刻みで、1段単位の数値はライトブルーの太字です。選択した行は青い背景に濃い文字で表示されます。低速側に括弧付きの秒数があるときは、フィルムの相反則不軌を補正した括弧内の時間で露光します。</li>
+<li>撮影用カメラに絞りとシャッタースピードを設定して撮影します。</li>
+<li>メモ欄にフィルム番号や現像方法などを入力します（最大32文字）。</li>
+<li>画面左上の「Silver EVに戻る」をタップします。あらかじめ設定画面で「撮影ログを記録」をオンにしておくと、戻るときに露出計算の結果とメモが撮影ログに記録されます。</li>
+</ol>
+<h4>（b）輝度差の大きい被写体をZone II基準で撮影する</h4>
+<ol>
+<li>測光履歴から、Zone IIに配置したい暗部のEVを選びます。</li>
+<li>「露出計算」をタップします。</li>
+<li>暗部の測光値が最初はZone Vの基準になります。画面上部の「選択 EV」とMin、Maxを確認します。</li>
+<li>ZONE V EVの右側の三角ボタン（▶）を押し、「選択 EV」とZone IIの下に表示されるEVが最も近くなるように調整します。1回で1/3 EV上がるので、Zone VからZone IIに配置するには<strong>右に9回</strong>押します。左側（◀）で1/3 EVずつ下げられます。ZONE V EVの上限は20です。</li>
+</ol>
+<aside><strong>備考　ゾーンの配置と露出補正の違い</strong>
+<p>三角ボタンを押すと、ゾーンスケールの各EVと露出の組み合わせが両方変わります。例えば「選択 EV」が10.00なら、右に9回押すとZone Vは13.0、Zone IIは10.0になります。</p>
+<p>「露出補正」を変更すると、ゾーンスケールのEVはそのままで、絞りとシャッタースピードの組み合わせだけが変わります。第4章と第5章のテスト撮影ではこちらを使います。</p></aside>
+<ol start="5">
+<li>MinがZone II、MaxがZone IXに近いか確認します。Zone VIII相当の質感を残したい明部がZone IXに来る場合、N−1現像が目安です。</li>
+<li>（a）の手順5〜8に従って撮影します。メモ欄に「N−1現像」と記録しておくと便利です。</li>
+</ol>
+<h4>（c）輝度差の小さい被写体をZone II基準で撮影する</h4>
+<ol><li>（b）の手順1〜4で暗部をZone IIに配置します。</li>
+<li>MinがZone II、MaxがZone VIIに近いか確認します。Zone VIII相当の質感を残したい明部がZone VIIに来る場合、N+1現像が目安です。</li>
+<li>（a）の手順5〜8に従って撮影します。メモ欄に「N+1現像」と記録しておくと便利です。</li></ol>
+<h2 id="ei">4. フィルムの実効感度を測定する</h2>
+<h3>測定前の設定</h3>
+<ul><li>使用するフィルムを選び、実効感度がフィルムの公称ISO感度と一致していることを確認します。</li>
+<li>「使用するフィルター」を「None」にします。</li>
+<li>マクロ撮影の「c：シャッター位置からフィルム面」を「a：レンズの焦点距離」と同じ値にします。</li>
+<li>「測光ログを記録」をオフにします。</li>
+<li><a href="#calibration">キャリブレーション</a>済みの設定を使います。</li></ul>
+<h3>撮影と濃度測定</h3>
+<ol>
+<li>使用するフィルムと実効感度を確認します。ここでは公称ISO 200のフィルムをEI 200で測定します。</li>
+<li>キャリブレーションに使った照明を調整し、グレーカード全体を均一に照らします。</li>
+<li>測光円を中心と四隅に向けて順番に「測光」をタップします。5か所の最大値と最小値の差が0.1 EV以内であることを履歴の数値で確認します。</li>
+<li>グレーカードの中心をもう一度測光します。</li>
+<li>最新の履歴を選択し、「露出計算」をタップします。</li>
+<li>「露出補正」を−5.0に設定し、絞りとシャッタースピードを選んで撮影します。−4.7、−4.3、−4.0、−3.7、−3.3、−3.0の順に変え、合計7枚撮影します。</li>
+</ol>
+<h4>絞りとシャッタースピードの選び方</h4>
+<p>シャッタースピードを固定し、露出補正を1/3段上げるごとに絞りを1/3段ずつ開きます。次の条件をすべて満たせない場合は照明の光量を変え、測光し直してください。</p>
+<ul><li>太字で表示される1段単位のシャッタースピードを使います。</li>
+<li>相反則不軌の補正時間が括弧で表示される速度は避けます。</li>
+<li>全7枚で開放F値から1段以上絞ります。開放F5.6の場合はF8以上です。</li></ul>
+<p>公称ISO 200、ZONE V EVが10.0の場合の例です。</p>
+<table>
+<thead><tr><th scope="col">露出補正</th><th scope="col">絞り</th><th scope="col">シャッタースピード（秒）</th></tr></thead>
+<tbody>
+<tr><th scope="row">−5.0</th><td>f/16</td><td>1/125</td></tr>
+<tr><th scope="row">−4.7</th><td>f/14</td><td>1/125</td></tr>
+<tr><th scope="row">−4.3</th><td>f/13</td><td>1/125</td></tr>
+<tr><th scope="row">−4.0</th><td>f/11</td><td>1/125</td></tr>
+<tr><th scope="row">−3.7</th><td>f/10</td><td>1/125</td></tr>
+<tr><th scope="row">−3.3</th><td>f/9.0</td><td>1/125</td></tr>
+<tr><th scope="row">−3.0</th><td>f/8.0</td><td>1/125</td></tr>
+</tbody></table>
+<ol start="7">
+<li>フィルムの説明書に記載された標準現像時間で現像します。</li>
+<li>透過光用の濃度計を用意し、現像したネガの濃度を測ります。</li>
+<li>未露光部と7枚の各ネガの濃度を記録します。</li>
+<li>未露光部より濃度が0.10高いネガを探します。下の例では0.10＋0.10＝0.20で、露出補正−3.7のコマが該当します。実効感度は<strong>EI 160</strong>です。</li>
+<li>設定画面の「実効感度」を開き、測定によって決定した実効感度を設定します。この例では160を選択します。</li>
+</ol>
+<h4>露出補正と実効感度の対応例</h4>
+<p>未露光部より濃度が0.10高くなる露出補正が−4.0なら公称ISO感度と同じ値、−5.0なら2倍、−3.0なら0.5倍が実効感度です。中間の値は「実効感度」の1/3段刻みの選択肢で確認できます。</p>
+<table>
+<thead><tr><th scope="col">露出補正</th><th scope="col">実効感度</th><th scope="col">ネガ濃度</th></tr></thead>
+<tbody>
+<tr><th scope="row">未露光</th><td>—</td><td>0.10</td></tr>
+<tr><th scope="row">−5.0</th><td>EI 400</td><td>0.12</td></tr>
+<tr><th scope="row">−4.7</th><td>EI 320</td><td>0.14</td></tr>
+<tr><th scope="row">−4.3</th><td>EI 250</td><td>0.16</td></tr>
+<tr><th scope="row">−4.0</th><td>EI 200</td><td>0.18</td></tr>
+<tr><th scope="row"><strong>−3.7</strong></th><td><strong>EI 160</strong></td><td><strong>0.20</strong></td></tr>
+<tr><th scope="row">−3.3</th><td>EI 125</td><td>0.22</td></tr>
+<tr><th scope="row">−3.0</th><td>EI 100</td><td>0.24</td></tr>
+</tbody></table>
+<h2 id="development">5. フィルムの現像時間を決める（N現像、N−1現像、N+1現像）</h2>
+<p>本章では、Silver EVの露出補正機能を利用して、フィルムの現像時間を決定するためのテスト撮影を行います。</p>
+<p>撮影後のフィルム現像、密着焼きおよび現像時間の判定は、暗室作業によって行います。</p>
+<ol><li>使用するフィルムを選び、<a href="#ei">第4章</a>で決定した実効感度を設定します。</li>
+<li>グレーカードを均一に照らします。中心と四隅を測光し、5か所の最大値と最小値の差が0.1 EV以内であることを確認します。</li>
+<li>グレーカードの中心をもう一度測光します。</li>
+<li>最新の履歴を選び、「露出計算」をタップします。</li>
+<li>4×5シートフィルムの場合は、露出補正を＋2.0に設定して絞りとシャッタースピードを選び、4枚撮影します。＋3.0と＋4.0でも各4枚、合計12枚撮影します。ロールフィルムの場合は、1本につき同じ補正値で全コマを撮影し、計3本用意します。</li>
+<li>＋2.0、＋3.0、＋4.0で撮影したシートフィルムを各1枚ずつ同じタンクに入れます。次の4通りの時間で、計4回現像します。</li></ol>
+<table>
+<thead><tr><th scope="col">標準時間に対する割合</th><th scope="col">標準10分の場合</th></tr></thead>
+<tbody>
+<tr><th scope="row">60%</th><td>6分</td></tr>
+<tr><th scope="row">80%</th><td>8分</td></tr>
+<tr><th scope="row">100%</th><td>10分</td></tr>
+<tr><th scope="row">120%</th><td>12分</td></tr>
+</tbody></table>
+<aside><strong>ロールフィルムの場合</strong><p>ダークバッグ内で各フィルムを4等分し、補正値が分かるように遮光袋に分けて保管します。補正値ごとに1片ずつ別のリールに巻き、3つのリールを同時に現像します。シートフィルムと同様に時間を変えて4回行います。</p></aside>
+<ol start="7"><li>多階調印画紙と2号フィルターで密着焼きの露光時間を決めます。未露光のまま現像したネガを使い、例えば3秒刻みで段階露光します。露光を増やしても濃くならない最大黒と、それよりわずかに明るいと識別できる段階を探します。ここでは後者の露光時間をCPTと呼びます。3秒刻みなら、露光回数に3秒を掛けます。</li>
+<li>＋3.0で撮影し、異なる時間で現像した4枚のネガをCPTで密着焼きします。印画紙の下半分を黒紙で覆って露光し、覆った部分の白（最大白）と比べます。プリントの階調が最大白と区別できる最長のフィルム現像時間をN現像の時間とします。＋4.0、＋2.0でも同じ手順で判定します。</li></ol>
+<table>
+<thead><tr><th scope="col">露出補正</th><th scope="col">ゾーン</th><th scope="col">判定する現像時間</th></tr></thead>
+<tbody>
+<tr><th scope="row">+3.0</th><td>VIII</td><td>N</td></tr>
+<tr><th scope="row">+4.0</th><td>IX</td><td>N−1</td></tr>
+<tr><th scope="row">+2.0</th><td>VII</td><td>N+1</td></tr>
+</tbody></table>
+
+<nav class="back"><a href="#advanced">応用編の目次へ</a><a href="#contents">総合目次へ</a></nav>
+<h1 id="features">Silver EV 使用方法｜便利な機能</h1>
+<nav aria-label="便利な機能の目次">
+<a href="#shooting">1. 撮影ログ</a>
+<a href="#filters">2. 白黒撮影用フィルター使用時の露出補正</a>
+<a href="#macro">3. マクロ撮影時の露出補正</a>
+<a href="#custom-film">4. 登録されていないフィルムの追加</a>
+<a href="#countdown">5. 長時間露光時のカウントダウンタイマー</a>
+</nav>
+<h2 id="shooting">1. 撮影ログ</h2>
+<p>撮影ログには、記録日時、位置情報、フィルム情報、測光結果、露出設定など、合計22項目がCSV形式で保存されます。</p>
+<h3>（1）撮影ログが記録されるタイミング</h3>
+<p>設定画面の「撮影ログを記録」をオンにすると、露出計算画面から<strong>「Silver EVに戻る」</strong>をタップしたタイミングで、撮影ログが1件記録されます。「測光」ボタンを押しただけでは記録されません。</p>
+<h3>（2）撮影ログに保存される項目</h3>
+<p><code>spot-shooting-log.csv</code> はUTF-8形式で、記録するたびに1行ずつ追記されます。項目はCSVの列順に並んでいます。</p>
+<details class="log"><summary>撮影ログの全22項目と記録例</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV項目名</th><th scope="col">保存内容</th><th scope="col">記録例</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><code>recorded_at_local</code></td><td>記録日時（現地時間）</td><td>2026/12/29 14:30:15 JST</td></tr>
+<tr><th scope="row">2</th><td><code>latitude</code></td><td>緯度</td><td>35.681236</td></tr>
+<tr><th scope="row">3</th><td><code>longitude</code></td><td>経度</td><td>139.767125</td></tr>
+<tr><th scope="row">4</th><td><code>notes</code></td><td>メモ（最大32文字）</td><td>No.12 N-1dev</td></tr>
+<tr><th scope="row">5</th><td><code>film_name</code></td><td>フィルム名</td><td>ILFORD HP5+</td></tr>
+<tr><th scope="row">6</th><td><code>effective_iso</code></td><td>実効感度（EI）</td><td>320.0</td></tr>
+<tr><th scope="row">7</th><td><code>original_ev</code></td><td>測光履歴から選択したEV</td><td>10.00</td></tr>
+<tr><th scope="row">8</th><td><code>ev</code></td><td>露出計算画面で設定したZONE V EV</td><td>13.0</td></tr>
+<tr><th scope="row">9</th><td><code>exposure_compensation_ev</code></td><td>最終的な露出補正量（EV）</td><td>0.0</td></tr>
+<tr><th scope="row">10</th><td><code>lens</code></td><td>撮影用レンズの焦点距離（mm）</td><td>150</td></tr>
+<tr><th scope="row">11</th><td><code>bellows</code></td><td>シャッター位置からフィルム面までの距離（mm）</td><td>150</td></tr>
+<tr><th scope="row">12</th><td><code>f_number</code></td><td>選択した絞り値</td><td>11</td></tr>
+<tr><th scope="row">13</th><td><code>shutter_speed</code></td><td>選択したシャッタースピード</td><td>1/60</td></tr>
+<tr><th scope="row">14</th><td><code>corrected_shutter_seconds</code></td><td>相反則不軌補正後の露光時間（秒）</td><td>（空欄）</td></tr>
+<tr><th scope="row">15</th><td><code>filter</code></td><td>使用したフィルター名</td><td>None</td></tr>
+<tr><th scope="row">16</th><td><code>ev_#1</code></td><td>測光履歴 #1（最新）</td><td>10.00</td></tr>
+<tr><th scope="row">17</th><td><code>ev_#2</code></td><td>測光履歴 #2</td><td>13.52</td></tr>
+<tr><th scope="row">18</th><td><code>ev_#3</code></td><td>測光履歴 #3</td><td>15.30</td></tr>
+<tr><th scope="row">19</th><td><code>ev_#4</code></td><td>測光履歴 #4</td><td>11.50</td></tr>
+<tr><th scope="row">20</th><td><code>ev_#5</code></td><td>測光履歴 #5（最古）</td><td>17.00</td></tr>
+<tr><th scope="row">21</th><td><code>ev_spread</code></td><td>輝度差（最大EV−最小EV）</td><td>7.00</td></tr>
+<tr><th scope="row">22</th><td><code>recommended_development</code></td><td>推奨現像方法</td><td>N-1</td></tr>
+</tbody></table>
+</details>
+<p>記録例では、1/60秒のため相反則不軌補正後の露光時間は空欄です。フィルター名の記録値は<a href="#filters">フィルターの一覧</a>をご覧ください。</p>
+<h4>推奨現像方法の記録値</h4>
+<table>
+<thead><tr><th scope="col">輝度差（EV）</th><th scope="col">表示色</th><th scope="col">記録値</th><th scope="col">現像方法の目安</th></tr></thead>
+<tbody>
+<tr><th scope="row">7.51以上</th><td><i class="swatch" style="background:#ff453a"></i>赤</td><td>underN-1</td><td>N−1を超えるマイナス現像を検討</td></tr>
+<tr><th scope="row">6.51〜7.50</th><td><i class="swatch" style="background:#ffcc00"></i>黄</td><td>N-1</td><td>N−1現像</td></tr>
+<tr><th scope="row">5.51〜6.50</th><td><i class="swatch" style="background:#34c759"></i>緑</td><td>N</td><td>N現像</td></tr>
+<tr><th scope="row">4.51〜5.50</th><td><i class="swatch" style="background:#32ade6"></i>ライトブルー</td><td>N+1</td><td>N+1現像</td></tr>
+<tr><th scope="row">4.50以下</th><td><i class="swatch" style="background:#007aff"></i>ブルー</td><td>overN+1</td><td>N+1を超えるプラス現像を検討</td></tr>
+</tbody></table>
+<aside><strong>空欄と共有時の注意事項</strong>
+<ul>
+<li>位置情報の利用を許可していない場合や、位置情報を取得できなかった場合は、緯度・経度が空欄になります。</li>
+<li>絞りとシャッタースピードの組み合わせを選択していない場合は、該当項目が空欄になります。</li>
+<li>相反則不軌補正が適用されない場合は、補正後の露光時間が空欄になります。</li>
+<li>測光履歴が5件未満の場合は、未測光の履歴欄が空欄になります。</li>
+<li>測光履歴が1件の場合は、輝度差と推奨現像方法が空欄になります。</li>
+<li>撮影ログには位置情報が含まれる場合があります。第三者と共有する際はご注意ください。</li>
+</ul>
+</aside>
+<h3>（3）撮影ログの共有</h3>
+<p>ExcelやNumbersなどの表計算ソフトで撮影記録を管理できます。</p>
+<ol>
+<li>設定画面を開きます。</li>
+<li>「撮影ログ」の「撮影ログCSVを共有」をタップします。</li>
+<li>保存先または共有方法を選択します。</li>
+</ol>
+<h3>（4）撮影ログの初期化</h3>
+<p>端末内に保存されている撮影ログがすべて削除されます。必要な撮影ログは、初期化する前にCSVファイルとして保存してください。</p>
+<ol>
+<li>設定画面を開きます。</li>
+<li>「撮影ログを初期化」をタップします。</li>
+<li>確認ダイアログで「初期化」をタップします。</li>
+</ol>
+<h2 id="filters">2. 白黒撮影用フィルター使用時の露出補正</h2>
+<p>白黒撮影用フィルターを使用する場合は、フィルターによる光量の減少を補うため、露出補正が必要になります。</p>
+<p>この機能を使用すると、選択したフィルターに登録されている露出補正値が、露出計算画面の露出補正の初期値に自動的に反映されます。</p>
+<h3>設定方法</h3>
+<ol>
+<li>設定画面の「フィルター」を開きます。</li>
+<li>「使用するフィルター」からY2、YA3、R1、CSTMのいずれかを選択します。</li>
+<li>必要に応じて、各フィルターの露出補正値を変更します。</li>
+<li>測光画面に戻り、「filter」欄に選択したフィルター名が表示されていることを確認します。</li>
+</ol>
+<table>
+<thead><tr><th scope="col">記録値</th><th scope="col">種類</th><th scope="col">初期値</th><th scope="col">調整範囲</th></tr></thead>
+<tbody>
+<tr><th scope="row">None</th><td>フィルターなし</td><td>0.0 EV</td><td>変更不可</td></tr>
+<tr><th scope="row">Y2</th><td>黄色</td><td>+1.0 EV</td><td>0.0〜4.0 EV</td></tr>
+<tr><th scope="row">YA3</th><td>オレンジ色</td><td>+2.0 EV</td><td>0.0〜4.0 EV</td></tr>
+<tr><th scope="row">R1</th><td>赤色</td><td>+3.0 EV</td><td>0.0〜4.0 EV</td></tr>
+<tr><th scope="row">CSTM</th><td>カスタム</td><td>0.0 EV</td><td>0.0〜4.0 EV</td></tr>
+</tbody></table>
+<aside><strong>注意</strong>　フィルターを使用しない場合は、「使用するフィルター」をNoneに戻してください。
+</aside>
+<ul>
+<li>各フィルターの露出補正値は0.0〜4.0 EVの範囲で、1/3 EV単位で変更できます。</li>
+<li>フィルターの種類や使用するフィルムに応じて、適切な補正値を設定してください。</li>
+<li>マクロ撮影による露出補正がある場合は、両方の補正値が加算されます。</li>
+<li>撮影ログには、フィルター名と最終的な露出補正量が記録されます。</li>
+</ul>
+<h2 id="macro">3. マクロ撮影時の露出補正</h2>
+<p>マクロ撮影では、蛇腹の延長に伴う光量の減少を補うため、露出補正が必要になります。</p>
+<p>この機能を使用すると、レンズの焦点距離とシャッター位置からフィルム面までの距離に基づいて露出補正値を自動的に計算し、露出計算画面に反映できます。</p>
+<h3>設定方法</h3>
+<ol>
+<li>設定画面の「レンズ情報,マクロ撮影」を開きます。</li>
+<li>「a:レンズの焦点距離」に使用するレンズの焦点距離をmm単位で入力します（10〜600 mm）。</li>
+<li>「c:シャッター位置からフィルム面」に、実際の距離をmm単位で入力します（a〜1000 mm）。</li>
+<li>cがaより大きい場合、測光画面に赤色の「Macro」が表示されます。</li>
+</ol>
+<h3>露出補正値の計算方法</h3>
+<p>以下の計算式で露出倍数を計算します。露出倍数から露出補正量（EV）を計算します。露出補正量（EV）の計算結果は最も近い1/3 EV単位に丸められます。</p>
+<p class="formula">露出倍数 = (c / a)<sup>2</sup></p>
+<h4>計算例　焦点距離150 mmの場合</h4>
+<table>
+<thead><tr><th scope="col">a（mm）</th><th scope="col">c（mm）</th><th scope="col">露出倍数</th><th scope="col">補正量（EV）</th></tr></thead>
+<tbody>
+<tr><th scope="row">150</th><td>150</td><td>1.00×</td><td>0.0</td></tr>
+<tr><th scope="row">150</th><td>180</td><td>1.44×</td><td>+0.7</td></tr>
+<tr><th scope="row">150</th><td>200</td><td>1.78×</td><td>+0.7</td></tr>
+<tr><th scope="row">150</th><td>212</td><td>2.00×</td><td>+1.0</td></tr>
+<tr><th scope="row">150</th><td>300</td><td>4.00×</td><td>+2.0</td></tr>
+<tr><th scope="row">150</th><td>450</td><td>9.00×</td><td>+3.3</td></tr>
+<tr><th scope="row">150</th><td>600</td><td>16.00×</td><td>+4.0</td></tr>
+</tbody></table>
+<h4>フィルターを併用した場合</h4>
+<p>焦点距離150 mm、シャッター位置からフィルム面までの距離300 mmで、Y2フィルターを初期値で使用する場合の例です。</p>
+<table>
+<thead><tr><th scope="col">補正項目</th><th scope="col">補正量</th></tr></thead>
+<tbody>
+<tr><th scope="row">マクロ撮影補正</th><td>+2.0 EV</td></tr>
+<tr><th scope="row">フィルター補正（Y2）</th><td>+1.0 EV</td></tr>
+<tr><th scope="row">合計露出補正量</th><td><strong>+3.0 EV</strong></td></tr>
+</tbody></table>
+<p>露出計算画面の露出補正初期値は＋3.0 EVになります。</p>
+<aside><strong>注意事項</strong>
+<ul>
+<li>マクロ撮影が終了したら、cをaと同じ値に戻してください。</li>
+<li>aの焦点距離を変更すると、cはaと同じ値に初期化されます。マクロ撮影を行う場合はcを再設定してください。</li>
+<li>本機能は、レンズの焦点距離とシャッター位置からフィルム面までの距離を用いた近似計算です。テレタイプなど、シャッター位置とレンズの主点位置が大きく異なるレンズでは、適切な補正値が得られない場合があります。</li>
+</ul>
+</aside>
+<h2 id="custom-film">4. 登録されていないフィルムの追加</h2>
+<p>本アプリに登録されていないフィルムを使用する場合は、CSTM1、CSTM2、CSTM3にフィルム情報を登録できます。カスタムフィルムは最大3種類まで登録できます。</p>
+<h3>設定方法</h3>
+<ol>
+<li>設定画面の「フィルム名」をタップします。</li>
+<li>「フィルムの相反則不軌」画面で「フィルム名」をタップします。</li>
+<li>CSTM1〜CSTM3のいずれかを選択します。</li>
+<li>フィルム名を入力します。</li>
+<li>公称ISO感度を設定します。</li>
+<li>補正不要の上限時間を入力します。</li>
+<li>相反則不軌補正の計算式に使用するY.YYとX.XXを入力します。</li>
+<li>画面右上の「保存」をタップします。</li>
+</ol>
+<h3>設定項目の詳細</h3>
+<table>
+<thead><tr><th scope="col">設定項目</th><th scope="col">初期値</th><th scope="col">入力条件</th></tr></thead>
+<tbody>
+<tr><th scope="row">フィルム名</th><td>CSTM1–CSTM3</td><td>半角英数字、半角スペース、半角の + と - で1〜20文字</td></tr>
+<tr><th scope="row">公称ISO感度</th><td>100</td><td>1〜6400、1/3段単位</td></tr>
+<tr><th scope="row">補正不要の上限（秒）</th><td>1.0</td><td>0.5〜119秒、小数第1位まで</td></tr>
+<tr><th scope="row">Y.YY</th><td>1.00</td><td>1.00〜5.00、小数第2位まで</td></tr>
+<tr><th scope="row">X.XX</th><td>1.00</td><td>1.00〜2.00、小数第2位まで</td></tr>
+</tbody></table>
+<p>カスタムフィルムを選択すると、プリセットフィルムと同様に、登録した公称ISO感度が実効感度に反映されます。現在の実効感度と異なる場合は、変更確認ダイアログが表示されます。</p>
+<h3>相反則不軌補正の計算式</h3>
+<p class="formula">T′ = Y × T<sup>X</sup></p>
+<p>Tは補正前の露光時間（秒）、T′は補正後の露光時間（秒）です。Yには「Y.YY」、Xには「X.XX」に設定した定数を使います。補正前の露光時間が「補正不要の上限」を超えた場合に、この計算式が適用されます。</p>
+<h4>近似式の求め方</h4>
+<p>計算式の定数は、フィルムメーカーが提供するデータシートに記載された計算式を参考に設定してください。</p>
+<p>計算式が公開されていない場合は、メーカーが提供する露光時間の補正表をもとに、表計算ソフトやAIなどを使用して近似式を求める方法もあります。</p>
+<p>近似式を使用する場合は、実際に使用する露光時間の範囲でメーカーの補正例と計算結果を比較し、テスト撮影によって確認してください。</p>
+<h2 id="countdown">5. 長時間露光時のカウントダウンタイマー</h2>
+<p>長時間露光でバルブ撮影を行う場合は、露光時間を計測する必要があります。露出計算画面の最下部にあるカウントダウンタイマーを使用すると、バルブ露光の終了タイミングを確認できます。</p>
+<h3>使用方法</h3>
+<ol>
+<li>絞りとシャッタースピードの組み合わせを選択します。</li>
+<li>露光時間が1秒以上の場合、カウントダウンタイマーが有効になります。</li>
+<li>選択したシャッタースピードがタイマーの開始時間に設定されます。相反則不軌補正後の露光時間が括弧付きで表示されている場合は、その時間が設定されます。</li>
+<li>バルブ露光の開始と同時に「Start」をタップします。</li>
+<li>タイマーが0秒になったら、カメラのシャッターを閉じて露光を終了します。</li>
+<li>「Reset」をタップすると、タイマーが開始時間に戻ります。</li>
+</ol>
+<h3>予告音と終了音</h3>
+<p>音は初期設定でオンです。🔊をタップすると消音（🔇）になり、もう一度タップすると音が出ます。次回も選択した設定が使われます。</p>
+<table>
+<thead><tr><th scope="col">残り時間</th><th scope="col">数字の色</th><th scope="col">音（オンの場合）</th></tr></thead>
+<tbody>
+<tr><th scope="row">3秒超</th><td>通常色</td><td>なし</td></tr>
+<tr><th scope="row">3秒、2秒、1秒</th><td>黄</td><td>各1回、短い予告音</td></tr>
+<tr><th scope="row">0秒</th><td>赤</td><td>長い終了音</td></tr>
+</tbody></table>
+<p>3秒未満の露光では、予告音を省き、0秒の終了音だけが鳴ります。消音中も数字の色は変わります。</p>
+<h3>一時停止と再開</h3>
+<p>カウントダウン中に「Stop」をタップすると一時停止します。「Start」をタップすると、残り時間から再開します。</p>
+<aside><strong>注意事項</strong>
+<ul>
+<li>絞りやシャッタースピードの組み合わせを変更して露光時間が変わると、タイマーは新しい開始時間にリセットされます。</li>
+<li>カウントダウン中は「Reset」を使用できません。「Stop」をタップしてから「Reset」をタップしてください。</li>
+<li>タイマー動作中は自動ロックを防ぎます。画面をロックしたり、他のアプリに切り替えたりすると音が鳴らない場合があります。音量と音の出力先を確認し、露出計算画面を開いたまま使用してください。</li>
+<li>タイマーにはカメラのシャッターを自動的に閉じる機能はありません。</li>
+</ul>
+</aside>
+<nav class="back"><a href="#features">便利な機能の目次へ</a><a href="#contents">総合目次へ</a></nav>
+<h1 id="reference">Silver EV 使用方法｜参考情報</h1>
+<nav aria-label="参考情報の目次">
+<a href="#meter-log">1. 測光ログ</a>
+<a href="#meter-fields">1.1 測光ログの保存項目一覧</a>
+<a href="#averages">1.2 平均EVと直近EVの違い</a>
+<a href="#clipping">1.3 黒つぶれ・白飛びの判定</a>
+<a href="#modes">2. 露出制御モードの記録値</a>
+<a href="#warnings">3. 測光時の警告表示の記録値</a>
+<a href="#eligibility">4. キャリブレーションに使用する項目</a>
+</nav>
+<h2 id="meter-log">1. 測光ログ</h2>
+<p>測光ログはキャリブレーション用のデータに加え、測光精度の検証や測光誤差の原因を分析するため、iPhoneのカメラの動作状態も記録しています。</p>
+<p>「測光ログを記録」をオンにして測光し、「露出計のEV」入力画面で「保存」をタップすると、<code>spot-meter-log.csv</code>（UTF-8）に1行追記されます。「設定」の「測光ログCSVを共有」から書き出せます。詳しい手順は<a href="#metering">キャリブレーション編</a>をご覧ください。</p>
+<h3 id="meter-fields">1.1 測光ログの保存項目一覧</h3>
+<p>全33項目をCSVの列順に記載します。記録例は各項目のデータ形式を示すための例です。</p>
+<details class="log"><summary>1〜10　測光結果・キャリブレーション情報</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV項目名</th><th scope="col">保存内容</th><th scope="col">記録例</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><code>recorded_at_local</code></td><td>「測光」をタップした日時（現地時間）</td><td>2026/12/29 14:30:15 JST</td></tr>
+<tr><th scope="row">2</th><td><code>sampled_at_local</code></td><td>測光データの取得日時（現地時間）</td><td>2026/12/29 14:30:15 JST</td></tr>
+<tr><th scope="row">3</th><td><code>recorded_ev</code></td><td>測光履歴に記録されたEV</td><td>10.25</td></tr>
+<tr><th scope="row">4</th><td><code>reference_ev</code></td><td>基準となる露出計のEV</td><td>10.3</td></tr>
+<tr><th scope="row">5</th><td><code>average_ev100</code></td><td>補正前の平均EV（ISO 100換算）</td><td>10.1523</td></tr>
+<tr><th scope="row">6</th><td><code>sample_ev100</code></td><td>補正前の直近のEV（ISO 100換算）</td><td>10.1632</td></tr>
+<tr><th scope="row">7</th><td><code>effective_iso</code></td><td>実効感度（EI）</td><td>100.0</td></tr>
+<tr><th scope="row">8</th><td><code>calibration_ev</code></td><td>適用されたキャリブレーション補正量（EV）</td><td>0.1</td></tr>
+<tr><th scope="row">9</th><td><code>spot_diameter_deg</code></td><td>測光円の画角（度）</td><td>1.0</td></tr>
+<tr><th scope="row">10</th><td><code>target_horizontal_fov_deg</code></td><td>設定した水平画角（度）</td><td>16.3</td></tr>
+</tbody></table>
+</details>
+<details class="log"><summary>11〜21　iPhoneのカメラ露出情報</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV項目名</th><th scope="col">保存内容</th><th scope="col">記録例</th></tr></thead>
+<tbody>
+<tr><th scope="row">11</th><td><code>shutter_seconds</code></td><td>iPhoneカメラの露光時間（秒）</td><td>0.008</td></tr>
+<tr><th scope="row">12</th><td><code>camera_iso</code></td><td>iPhoneカメラのISO感度</td><td>32.0</td></tr>
+<tr><th scope="row">13</th><td><code>f_number</code></td><td>iPhoneカメラレンズの絞り値</td><td>1.8</td></tr>
+<tr><th scope="row">14</th><td><code>linear_spot_luminance</code></td><td>測光円内の平均リニア輝度</td><td>0.1823</td></tr>
+<tr><th scope="row">15</th><td><code>shadow_fraction</code></td><td>測光円内の黒つぶれ判定画素の割合</td><td>0.012</td></tr>
+<tr><th scope="row">16</th><td><code>highlight_fraction</code></td><td>測光円内の白飛び判定画素の割合</td><td>0.025</td></tr>
+<tr><th scope="row">17</th><td><code>exposure_mode</code></td><td>測光時の露出制御モード</td><td>normal</td></tr>
+<tr><th scope="row">18</th><td><code>exposure_bias_ev</code></td><td>iPhoneカメラの露出補正量（EV）</td><td>0.0</td></tr>
+<tr><th scope="row">19</th><td><code>ae_adjusting</code></td><td>自動露出調整中かどうか</td><td>false</td></tr>
+<tr><th scope="row">20</th><td><code>display_warning</code></td><td>測光時の警告表示</td><td>Over</td></tr>
+<tr><th scope="row">21</th><td><code>iphone_model</code></td><td>iPhoneの機種名</td><td>iPhone SE (2nd generation)</td></tr>
+</tbody></table>
+</details>
+<details class="log"><summary>22〜33　カメラの動作・診断情報</summary>
+<table class="fields">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV項目名</th><th scope="col">保存内容</th><th scope="col">記録例</th></tr></thead>
+<tbody>
+<tr><th scope="row">22</th><td><code>transfer_function</code></td><td>映像の伝達関数（階調変換特性）</td><td>ITU_R_709_2</td></tr>
+<tr><th scope="row">23</th><td><code>global_tone_mapping_enabled</code></td><td>グローバルトーンマッピングの有効状態</td><td>true</td></tr>
+<tr><th scope="row">24</th><td><code>global_tone_mapping_supported</code></td><td>グローバルトーンマッピングの対応状況</td><td>true</td></tr>
+<tr><th scope="row">25</th><td><code>white_balance_gains</code></td><td>ホワイトバランス補正倍率（R/G/B）</td><td>2.1/1.0/1.5</td></tr>
+<tr><th scope="row">26</th><td><code>exposure_target_offset</code></td><td>自動露出の目標値に対するずれ（EV）</td><td>0.03</td></tr>
+<tr><th scope="row">27</th><td><code>exposure_duration_source</code></td><td>露光時間の取得元</td><td>AVCaptureDevice</td></tr>
+<tr><th scope="row">28</th><td><code>frame_metadata_available</code></td><td>フレームの露光時間・ISO感度・絞り値がすべて取得できたか</td><td>true</td></tr>
+<tr><th scope="row">29</th><td><code>spot_pixel_count</code></td><td>測光円内の測光対象画素数</td><td>3420</td></tr>
+<tr><th scope="row">30</th><td><code>frame_shutter_seconds</code></td><td>映像フレームに記録された露光時間（秒）</td><td>0.008</td></tr>
+<tr><th scope="row">31</th><td><code>frame_iso</code></td><td>映像フレームに記録されたISO感度</td><td>32.0</td></tr>
+<tr><th scope="row">32</th><td><code>frame_f_number</code></td><td>映像フレームに記録された絞り値</td><td>1.8</td></tr>
+<tr><th scope="row">33</th><td><code>average_includes_ae_adjusting</code></td><td>平均EVの計算対象に自動露出調整中のデータが含まれるか</td><td>false</td></tr>
+</tbody></table>
+</details>
+<h3 id="averages">1.2 平均EVと直近EVの違い</h3>
+<p><code>average_ev100</code> は直近0.6秒間に取得した補正前EVの平均値です。<code>sample_ev100</code> は最新の映像フレームから算出した補正前EVです。どちらもISO 100換算で、キャリブレーションには<strong>平均EV</strong>を使います。</p>
+<h3 id="clipping">1.3 黒つぶれ・白飛びの判定</h3>
+<p>測光円内の画素ごとに、赤・緑・青（RGB）の各成分を0〜255で評価します。</p>
+<table>
+<thead><tr><th scope="col">項目</th><th scope="col">判定条件</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>shadow_fraction</code></th><td>黒つぶれ　RGBのすべてが7以下</td></tr>
+<tr><th scope="row"><code>highlight_fraction</code></th><td>白飛び　RGBのすべてが248以上</td></tr>
+</tbody></table>
+<p>各項目には、測光円内の全画素に対する該当画素の割合が0〜1で記録されます。例えば0.25は25％です。どちらか一方でも25％以上の記録は、補正点の作成から除外されます。</p>
+<h2 id="modes">2. 露出制御モードの記録値</h2>
+<table>
+<thead><tr><th scope="col">exposure_mode</th><th scope="col">内容</th></tr></thead>
+<tbody>
+<tr><th scope="row">normal</th><td>通常モード</td></tr>
+<tr><th scope="row">highBrightness</th><td>高輝度モード</td></tr>
+<tr><th scope="row">lowBrightness</th><td>低輝度モード</td></tr>
+</tbody></table>
+<h2 id="warnings">3. 測光時の警告表示の記録値</h2>
+<table>
+<thead><tr><th scope="col">display_warning</th><th scope="col">内容</th></tr></thead>
+<tbody>
+<tr><th scope="row">空欄</th><td>警告なし</td></tr>
+<tr><th scope="row">Over</th><td>白飛びに関する警告</td></tr>
+<tr><th scope="row">Under</th><td>黒つぶれに関する警告</td></tr>
+</tbody></table>
+<h2 id="eligibility">4. キャリブレーションに使用する項目</h2>
+<p>「ログから初期値を作成」では、測光ログのうち次の条件を満たす記録を使います。番号はCSVの列番号です。</p>
+<table class="criteria">
+<thead><tr><th scope="col">No.</th><th scope="col">CSV項目名</th><th scope="col">用途・採用条件</th></tr></thead>
+<tbody>
+<tr><th scope="row">4</th><td><code>reference_ev</code></td><td>基準露出計のEV（有効な数値）</td></tr>
+<tr><th scope="row">5</th><td><code>average_ev100</code></td><td>補正前の平均EV（有効な数値）</td></tr>
+<tr><th scope="row">7</th><td><code>effective_iso</code></td><td>実効感度（0より大きい値）。基準露出計のEVをISO 100に換算</td></tr>
+<tr><th scope="row">15</th><td><code>shadow_fraction</code></td><td>0.25未満</td></tr>
+<tr><th scope="row">16</th><td><code>highlight_fraction</code></td><td>0.25未満</td></tr>
+<tr><th scope="row">19</th><td><code>ae_adjusting</code></td><td>false（調整中の記録を除外）</td></tr>
+<tr><th scope="row">20</th><td><code>display_warning</code></td><td>空欄</td></tr>
+<tr><th scope="row">21</th><td><code>iphone_model</code></td><td>現在のiPhoneと同じ機種。機種情報が空欄の旧ログも対象</td></tr>
+<tr><th scope="row">33</th><td><code>average_includes_ae_adjusting</code></td><td>false（平均に調整中のデータを含まない）</td></tr>
+</tbody></table>
+<p>有効な測光データの補正前EVを0.1 EV単位に丸めたときに、異なる明るさが2点以上必要です。</p>
+<nav class="back"><a href="#reference">参考情報の目次へ</a><a href="#contents">総合目次へ</a></nav>
+</main>
+</body>
+</html>
